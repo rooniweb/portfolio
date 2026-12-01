@@ -719,6 +719,11 @@ export const education = [
     org: { en: 'Udacity (ALX-T)', fr: 'Udacity (ALX-T)' },
     link: 'https://confirm.udacity.com/AXEPFQAJ',
   },
+  {
+    title: { en: 'AWS Certified AI Practitioner', fr: 'AWS Certified AI Practitioner' },
+    org: { en: 'Amazon Web Services', fr: 'Amazon Web Services' },
+    note: { en: 'In progress.', fr: 'En cours.' },
+  },
 ] as { title: L; org: L; note?: L; link?: string }[];
 
 export const path: { when: L | string; title: L; org?: L; text: L; role?: string; education?: boolean; now?: boolean }[] = [
@@ -838,7 +843,9 @@ export const stack: { groups: StackGroup[]; trends: Item2[] } = {
       title: { en: 'Cloud', fr: 'Cloud' },
       items: [
         { en: 'Google Cloud (GKE, Artifact Registry)', fr: 'Google Cloud (GKE, Artifact Registry)' },
-        'AWS', 'Vercel',
+        'AWS',
+        { en: 'AWS Certified AI Practitioner (in progress)', fr: 'AWS Certified AI Practitioner (en cours)' },
+        'Vercel',
         { en: 'Managed PostgreSQL (Neon)', fr: 'PostgreSQL managé (Neon)' },
       ],
       keywords: 'cloud gcp google aws vercel deployment managed database',
