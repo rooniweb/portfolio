@@ -263,6 +263,7 @@ const external = (url: string) => url.startsWith('http');
                         <li data-chunk={`edu#${i + 1}`}>
                           <strong set:html={t(e.title)} />
                           <span set:html={t(e.org)} />
+                          {e.note && i > 0 && <span class="status poc" set:html={t(e.note)} />}
                           {e.link && <a href={e.link} rel="noopener" set:html={t(ui.verify)} />}
                         </li>
                       ))}

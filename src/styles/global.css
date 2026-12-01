@@ -632,3 +632,5 @@ details pre { white-space: pre-wrap; font: 400 12.5px/1.6 var(--mono); color: va
 @media (max-width: 700px) { .ai-list a { grid-template-columns: 1fr; } .ai-list .go { display: none; } }
 
 #offer > .frame { padding-block: clamp(56px, 7vw, 88px); }
+
+.edu .status { width: fit-content; margin-top: 6px; }
