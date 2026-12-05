@@ -201,6 +201,9 @@ html { scrollbar-color: var(--line-2) var(--bg); scrollbar-width: thin; }
   .portrait figcaption { border-top: 0; border-left: 1px solid var(--line); flex-direction: column; height: 100%; justify-content: center; }
 }
 
+.hero-visual { margin: 0 calc(-1 * var(--pad)); border-top: 1px solid var(--line); background: var(--bg-2); }
+.hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 1584 / 672; }
+
 .facts { list-style: none; margin: 0 calc(-1 * var(--pad)); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .facts li { padding: 18px var(--pad); font: 500 12px/1.45 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); border-right: 1px solid var(--line); display: flex; gap: 10px; }
 .facts li::before { content: ''; flex: none; width: 5px; height: 5px; margin-top: 0.5em; background: var(--accent); }

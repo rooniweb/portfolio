@@ -54,6 +54,9 @@ const external = (url: string) => url.startsWith('http');
             <figcaption><span set:html={t(person.location)} /><span>GMT</span></figcaption>
           </figure>
         </div>
+        <figure class="hero-visual">
+          <img src="/img/hero-data.webp" width="1584" height="672" decoding="async" alt={lang === 'fr' ? 'Faisceaux de données ambrés qui s\'organisent en treillis lumineux, devant un coucher de soleil sur l\'Atlantique.' : 'Amber streams of data organising into a glowing lattice, against an Atlantic sunset.'} />
+        </figure>
         <ul class="facts" aria-label={ui.factsLabel[lang]}>
           {facts.map((f) => <li set:html={t(f)} />)}
         </ul>
