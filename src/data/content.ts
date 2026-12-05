@@ -200,6 +200,7 @@ export const ui = {
     study: { en: 'Study on fictional data', fr: 'Étude sur données fictives' },
     poc: { en: 'Proof of concept', fr: 'POC' },
     demo: { en: 'Demo · fictional data', fr: 'Démo · données fictives' },
+    building: { en: 'Building in public', fr: 'En construction publique' },
   },
 };
 
@@ -542,6 +543,43 @@ const docucheck: Case = {
   ],
 };
 
+const escale: Case = {
+  id: 'escale',
+  title: { en: 'Escale', fr: 'Escale' },
+  summary: {
+    en: 'Predicts missed flight connections 1 to 2 hours ahead and prepares a rebooking for each passenger.',
+    fr: 'Prédit les correspondances aériennes manquées 1 à 2 heures à l’avance et prépare un réacheminement pour chaque passager.',
+  },
+  status: 'building',
+  tags: ['Kafka', 'Delta Lake', 'PySpark', 'Airflow', 'Snowflake', 'LightGBM', 'LangGraph'],
+  links: [
+    { label: { en: 'See the project page', fr: 'Voir la page du projet' }, url: 'https://escale-flight-connections-site.vercel.app/' },
+    { label: { en: 'Code on GitHub', fr: 'Code sur GitHub' }, url: 'https://github.com/rooniweb/escale-flight-connections' },
+  ],
+  problem: {
+    en: 'When an inbound flight runs late, airlines often know before the passenger, but that signal is not linked in time to each traveller in transit: missed connections end at the counter, with last-minute rebookings and compensation.',
+    fr: 'Quand un vol entrant prend du retard, la compagnie le sait souvent avant le passager, mais l’information n’est pas reliée à temps à chaque voyageur en transit : les correspondances manquées se règlent au comptoir, avec réacheminements de dernière minute et indemnités.',
+  },
+  built: [
+    {
+      text: {
+        en: 'A streaming data platform (Kafka, Delta Lake bronze/silver/gold, Airflow, Snowflake) on public flight and weather data, a LightGBM model scoring each connection’s risk, and a LangGraph agent that proposes a replacement flight and a clear message, with compensation computed by tested rules under Canada’s Air Passenger Protection Regulations.',
+        fr: 'Une plateforme de données en continu (Kafka, Delta Lake bronze/silver/gold, Airflow, Snowflake) sur des données publiques de vols et de météo, un modèle LightGBM qui note le risque de chaque correspondance, et un agent LangGraph qui propose un vol de remplacement et un message clair, avec une indemnité calculée par des règles testées selon le Règlement sur la protection des passagers aériens.',
+      },
+      keywords: 'airline aviation flight connections delays rebooking passengers streaming kafka delta lake airflow snowflake lightgbm agent appr',
+    },
+  ],
+  result: [
+    {
+      text: {
+        en: 'Architecture and project page published; the data foundation is being built test-first, in public. Real public flight data, fully synthetic passengers.',
+        fr: 'Architecture et page du projet publiées ; le socle de données se construit test d’abord, en public. Vols réels issus de données publiques, passagers entièrement synthétiques.',
+      },
+      keywords: 'roadmap in progress public data synthetic passengers',
+    },
+  ],
+};
+
 const risk: Case = {
   id: 'risk',
   delivered: true,
@@ -665,6 +703,7 @@ const sogolon: Case = {
 };
 
 export const caseTabs: { id: string; label: L; cases: Case[]; article?: boolean }[] = [
+  { id: 'airlines', label: { en: 'Airlines', fr: 'Compagnies aériennes' }, cases: [escale] },
   { id: 'search', label: { en: 'Document search', fr: 'Recherche documentaire' }, cases: [migroo, privasearch], article: true },
   { id: 'agents', label: { en: 'Agents & automation', fr: 'Agents & automatisation' }, cases: [agent, email] },
   { id: 'documents', label: { en: 'Document checking', fr: 'Contrôle de documents' }, cases: [docucheck] },
