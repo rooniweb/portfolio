@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migroo — démo de recherche hybride</title>
+<meta name="description" content="Démonstration de Migroo : à chaque question, BM25, embeddings, similarité cosinus et fusion RRF calculés en direct dans le navigateur sur les documents d'une école fictive, avec citation de la source.">
+<script>
+  if (window.self !== window.top) document.documentElement.classList.add("integre");
+  try { var th = localStorage.getItem("theme"); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+</script>
+<style>
+  @font-face { font-family: "Geist"; src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --fond: #0e0f11; --surface: #141619; --surface-2: #1a1d21; --bord: #2a2e34; --texte: #ebe8e1; --texte-2: #a39e94; --accent: #f0b13c; --accent-fond: rgba(240,177,60,0.12); --accent-texte: #f4bd57; --sur-accent: #0e0f11; --ok: #5cc38a; --ok-fond: #17321f; --ko: #f07167; --ko-fond: #3a1c1a; --code-fond: #0a0b0d; --code-texte: #ebe8e1;
+    --pos: 240,177,60; --neg: 86,156,236;
+    --rayon: 2px; --police: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --fond: #f5f3ee; --surface: #ffffff; --surface-2: #ece9e2; --bord: #d5d0c5; --texte: #17181b; --texte-2: #5a564e; --accent: #8a5800; --accent-fond: rgba(240,177,60,0.18); --accent-texte: #8a5800; --sur-accent: #ffffff; --ok: #2f7d4f; --ok-fond: #e6f3eb; --ko: #b42318; --ko-fond: #fdecea; --code-fond: #17181b; --code-texte: #ebe8e1;
+    --pos: 196,126,0; --neg: 30,100,190;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 var(--police); }
+  .page { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .integre .retour { display: none; }
+  .retour { display: inline-block; margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .sous-titre { margin: 4px 0 0; color: var(--texte-2); max-width: 640px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-fond); color: var(--accent-texte); }
+  .badge.neutre { background: var(--surface-2); color: var(--texte-2); }
+  .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 18px; margin-bottom: 16px; }
+  .carte h2 { margin: 0 0 6px; font-size: 16px; }
+  .carte h2 .n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 50%; background: var(--accent); color: var(--sur-accent); font-size: 12px; }
+  .carte h2 small { font-weight: normal; color: var(--texte-2); font-size: 13px; margin-left: 6px; }
+  .explication { font-size: 14px; color: var(--texte-2); margin: 0 0 12px; }
+  .explication code, .formule { font-family: var(--mono); font-size: 12.5px; color: var(--texte); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  form.question { display: flex; gap: 8px; }
+  form.question input { flex: 1; min-width: 0; font: inherit; padding: 11px 14px; border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); color: var(--texte); }
+  form.question input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface-2); color: var(--texte); padding: 9px 14px; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: bold; }
+  .suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .suggestions button { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: var(--fond); }
+  .suggestions button:hover { border-color: var(--accent); color: var(--accent-texte); }
+  .profil { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--texte-2); }
+  .bascule { display: inline-flex; border: 1px solid var(--bord); border-radius: 8px; overflow: hidden; }
+  .bascule button { border: 0; border-radius: 0; padding: 5px 12px; font-size: 13px; background: transparent; }
+  .bascule button[aria-pressed="true"] { background: var(--accent); color: var(--sur-accent); font-weight: bold; }
+  .etapes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 16px; list-style: none; padding: 0; }
+  .etapes li { font-size: 12px; padding: 8px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--bord); color: var(--texte-2); transition: border-color .25s, color .25s; }
+  .etapes li b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .etapes li.faite { border-color: var(--ok); color: var(--texte); }
+  .etapes li.faite b { color: var(--ok); }
+  .etapes li.encours { border-color: var(--accent); color: var(--texte); }
+  .etapes li.encours b { color: var(--accent-texte); }
+  .bloc { opacity: .25; transition: opacity .35s; }
+  .bloc.visible { opacity: 1; }
+  .jetons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .jeton { font: 12.5px var(--mono); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--bord); background: var(--surface-2); }
+  .jeton small { color: var(--texte-2); margin-left: 6px; font-size: 11px; }
+  .jeton.absent { opacity: .45; text-decoration: line-through; }
+  .liste { display: grid; gap: 6px; }
+  .ligne { display: grid; grid-template-columns: 26px minmax(120px, 260px) 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+  .ligne .rg { color: var(--texte-2); font-variant-numeric: tabular-nums; text-align: right; }
+  .ligne .lib { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ligne .lib i { font-style: normal; color: var(--texte-2); }
+  .ligne .val { text-align: right; font: 12.5px var(--mono); }
+  .piste { display: flex; height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+  .piste span { height: 100%; }
+  .legende { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--texte-2); margin: 10px 0 0; }
+  .legende i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .vecteur { display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; height: 22px; }
+  .vecteur span { border-radius: 2px; }
+  .vecteur.grand { height: 34px; }
+  .vecteur.grand span { position: relative; }
+  .vecteur.grand span::after { content: attr(data-v); position: absolute; inset: auto 0 -16px; font: 9px var(--mono); color: var(--texte-2); text-align: center; }
+  .emb-ligne { display: grid; grid-template-columns: 22px minmax(110px, 1.2fr) 1fr 50px; gap: 10px; align-items: center; font-size: 13px; }
+  .emb-ligne .lib { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .emb-ligne .val { text-align: right; font: 12.5px var(--mono); }
+  .emb-q { margin: 6px 0 26px; }
+  .echelle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--texte-2); margin-top: 10px; }
+  .echelle .grad { width: 160px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, rgb(var(--neg)), var(--surface-2), rgb(var(--pos))); }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .deux > .carte { margin-bottom: 0; }
+  svg.carte2d { width: 100%; height: auto; display: block; background: var(--surface-2); border-radius: 8px; }
+  svg.carte2d text { font: 10px var(--police); fill: var(--texte-2); }
+  .tableau { overflow-x: auto; border: 1px solid var(--bord); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 7px 10px; border-bottom: 1px solid var(--bord); white-space: nowrap; text-align: left; }
+  th { background: var(--surface-2); font-weight: bold; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12.5px; }
+  tr.retenu td { background: var(--accent-fond); }
+  tr.doublon td { color: var(--texte-2); }
+  td .pt { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .contexte { border: 1px solid var(--bord); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: var(--fond); }
+  .contexte .cite { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 8px; }
+  .contexte .cite b { color: var(--accent-texte); }
+  .contexte p { margin: 0; font-size: 13.5px; white-space: pre-wrap; color: var(--texte-2); max-height: 220px; overflow: auto; }
+  .contexte mark { background: var(--accent-fond); color: var(--texte); border-bottom: 2px solid var(--accent); padding: 1px 0; }
+  .vide { color: var(--texte-2); font-size: 14px; }
+  .matrice { display: grid; gap: 3px; }
+  .matrice .emb-ligne { grid-template-columns: minmax(120px, 230px) 1fr; }
+  details { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 14px 18px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: bold; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--texte-2); }
+  footer a, .explication a { color: var(--accent-texte); }
+  @media (max-width: 760px) {
+    .deux { grid-template-columns: 1fr; }
+    .etapes { grid-template-columns: repeat(3, 1fr); }
+    form.question { flex-direction: column; }
+    .ligne, .emb-ligne { grid-template-columns: 22px 1fr 64px; }
+    .ligne .piste, .emb-ligne .vecteur { grid-column: 1 / -1; order: 4; }
+    .vecteur.grand span::after { display: none; }
+    .emb-q { margin-bottom: 12px; }
+    .matrice .emb-ligne { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="retour" href="/projects/migroo/" target="_top">Retour au portfolio</a>
+  <header>
+    <div>
+      <h1><span>Migroo</span> — comment une réponse est trouvée</h1>
+      <p class="sous-titre">Posez une question sur les documents d'une école fictive. Chaque étape de la recherche hybride est calculée sous vos yeux, dans votre navigateur.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">École et documents fictifs</span>
+      <span class="badge">Calculs en direct, aucun appel à un modèle</span>
+      <span class="badge neutre" id="badge-index">Chargement de l'index…</span>
+    </div>
+  </header>
+
+  <section class="carte">
+    <h2>Votre question <small>sur l'admission à l'Institut Supérieur Baobab</small></h2>
+    <form class="question" id="formulaire">
+      <input id="question" autocomplete="off" placeholder="Ex. : Quelles pièces faut-il fournir pour s'inscrire ?" aria-label="Question">
+      <button class="principal" type="submit">Chercher</button>
+    </form>
+    <div class="suggestions" id="suggestions"></div>
+    <div class="profil">
+      Vous êtes :
+      <div class="bascule" role="group" aria-label="Profil">
+        <button type="button" data-profil="candidat" aria-pressed="true">Candidat</button>
+        <button type="button" data-profil="scolarite" aria-pressed="false">Agent de la scolarité</button>
+      </div>
+      <span id="note-profil">La note interne de la scolarité vous est masquée (cloisonnement par utilisateur).</span>
+    </div>
+  </section>
+
+  <ol class="etapes" id="etapes">
+    <li data-e="1"><b>1. Mots</b>BM25</li>
+    <li data-e="2"><b>2. Sens</b>embedding</li>
+    <li data-e="3"><b>3. Proximité</b>cosinus</li>
+    <li data-e="4"><b>4. Carte</b>espace vectoriel</li>
+    <li data-e="5"><b>5. Fusion</b>RRF</li>
+    <li data-e="6"><b>6. Contexte</b>parents cités</li>
+  </ol>
+
+  <div id="resultats" hidden>
+    <section class="carte bloc" data-b="1">
+      <h2><span class="n">1</span>Recherche par mots-clés <small>BM25</small></h2>
+      <p class="explication">La question est découpée en mots. Un mot rare dans les documents pèse plus lourd (son <b>idf</b>). Chaque extrait reçoit la somme, mot par mot, de <span class="formule">idf × tf·(k1+1) / (tf + k1·(1 − b + b·long/moy))</span>, avec k1 = 1,5 et b = 0,75, comme <code>rank_bm25</code> dans Migroo.</p>
+      <div class="jetons" id="jetons"></div>
+      <div class="liste" id="liste-bm25"></div>
+      <div class="legende" id="legende-bm25"></div>
+    </section>
+
+    <section class="carte bloc" data-b="2">
+      <h2><span class="n">2</span>Embedding de la question <small id="titre-modele"></small></h2>
+      <p class="explication">La question devient un vecteur : chaque case est une dimension, colorée selon sa valeur (bleu négatif, ambre positif). Deux textes de sens proche ont des vecteurs qui se ressemblent, même sans mot en commun.</p>
+      <div class="vecteur grand emb-q" id="vecteur-q"></div>
+      <div class="jetons" id="jetons-lsa"></div>
+      <div class="echelle"><span>−1</span><span class="grad"></span><span>+1</span></div>
+    </section>
+
+    <div class="deux">
+      <section class="carte bloc" data-b="3">
+        <h2><span class="n">3</span>Similarité cosinus <small>recherche dense</small></h2>
+        <p class="explication">Produit scalaire entre le vecteur de la question et celui de chaque extrait (tous normalisés). Les 20 plus proches forment la liste dense, comme une requête Qdrant.</p>
+        <div class="liste" id="liste-dense"></div>
+      </section>
+      <section class="carte bloc" data-b="4">
+        <h2><span class="n">4</span>Carte des extraits <small>projection 2D (ACP)</small></h2>
+        <p class="explication">Chaque point est un extrait indexé, coloré par document. L'étoile est votre question ; les traits la relient aux extraits finalement retenus.</p>
+        <div id="carte"></div>
+        <div class="legende" id="legende-docs"></div>
+      </section>
+    </div>
+    <div style="height:16px"></div>
+
+    <section class="carte bloc" data-b="5">
+      <h2><span class="n">5</span>Fusion des deux classements <small>Reciprocal Rank Fusion, k = 60</small></h2>
+      <p class="explication">Les scores BM25 et cosinus n'ont pas la même échelle : on ne les additionne pas. Chaque liste apporte <span class="formule">1 / (60 + rang)</span> à l'extrait. Les 5 meilleurs sont retenus, puis un seul extrait par parent est gardé.</p>
+      <div class="tableau"><table>
+        <thead><tr><th>#</th><th>Extrait</th><th class="num">Rang dense</th><th class="num">+ 1/(60+r)</th><th class="num">Rang BM25</th><th class="num">+ 1/(60+r)</th><th class="num">Score RRF</th></tr></thead>
+        <tbody id="table-rrf"></tbody>
+      </table></div>
+    </section>
+
+    <section class="carte bloc" data-b="6">
+      <h2><span class="n">6</span>Contexte transmis au LLM <small>parents, avec leur source</small></h2>
+      <p class="explication">On a cherché avec de petits extraits (512 caractères, précis) mais on transmet leur <b>parent</b> (jusqu'à 2 048 caractères, assez de contexte). L'extrait trouvé est surligné ; la citation donne le document et les lignes. Dans Migroo, ce contexte part ensuite vers le LLM, qui répond en citant ces sources.</p>
+      <div id="contextes"></div>
+    </section>
+  </div>
+
+  <details id="index-complet">
+    <summary>Voir tout l'index : les 20 extraits et leurs embeddings</summary>
+    <p class="explication" style="margin-top:12px">Le corpus (5 documents) a été lu et découpé par le vrai code de Migroo (<code>parse_file</code>, <code>chunk_document</code> : 512 caractères, chevauchement de 50, parents de 2 048). Remarquez les coupures en milieu de mot : c'est un découpage par caractères, signalé comme amélioration prévue dans le code (découpage par phrases).</p>
+    <div class="matrice" id="matrice"></div>
+  </details>
+
+  <footer>
+    Ce qui est réel : les documents sont lus et découpés par le code de Migroo ; BM25, le cosinus, la fusion RRF, le dédoublonnage par parent et le cloisonnement par utilisateur suivent <code>src/retrieve/hybrid.py</code> (scores BM25 recoupés avec <code>rank_bm25</code>).
+    Ce qui change : en production, les embeddings viennent de <b>BAAI/bge-m3</b> (1024 dimensions) stockés dans Qdrant ; un tel modèle ne tourne pas dans une page statique, la démo utilise donc une LSA à 16 dimensions ajustée sur ce petit corpus. Elle illustre le mécanisme, pas la qualité de bge-m3.
+    Ces mêmes documents fondent les règles de la <a href="/demos/docucheck/" target="_top">démo DocuCheck</a>.
+  </footer>
+</div>
+
+<script src="migroo-index.js"></script>
+<script src="migroo.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const I = window.MIGROO_INDEX, R = new window.Migroo.Retriever(I);
+  const kids = I.children;
+  const echapper = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fr = (x, d) => x.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const DOCS = {};
+  const PALETTE = ["#f0b13c", "#5cc38a", "#6aa8f0", "#d880c8", "#f07167"];
+  kids.forEach((c) => { if (!(c.doc in DOCS)) DOCS[c.doc] = { titre: c.titre, couleur: PALETTE[Object.keys(DOCS).length % PALETTE.length], owner: c.owner }; });
+  const nom = (c) => `${DOCS[c.doc].titre} · ${c.loc}`;
+  const QUESTIONS = [
+    "Quelles pièces faut-il fournir pour s'inscrire ?",
+    "Mon nom est écrit sans accent sur ma carte d'identité, est-ce un problème ?",
+    "Je n'ai pas encore mon relevé du bac, puis-je candidater ?",
+    "Combien coûte la licence Data et IA ?",
+    "Quand commencent les cours ?",
+    "Que se passe-t-il si mon adresse est différente sur le justificatif ?",
+    "Quel est le seuil de confiance de l'outil de contrôle ?",
+  ];
+  let profil = "candidat", minuteurs = [];
+
+  // Couleur d'une valeur d'embedding : bleu (négatif) → fond → ambre (positif)
+  const style = getComputedStyle(document.documentElement);
+  function couleur(v) {
+    const a = Math.min(1, Math.abs(v) / 0.6);
+    const rgb = style.getPropertyValue(v >= 0 ? "--pos" : "--neg").trim();
+    return `rgba(${rgb},${(0.08 + 0.92 * a).toFixed(3)})`;
+  }
+  function vecteur(e, grand) {
+    return `<div class="vecteur${grand ? " grand" : ""}">${e.map((v, i) =>
+      `<span style="background:${couleur(v)}" title="dimension ${i + 1} : ${fr(v, 3)}"${grand ? ` data-v="${fr(v, 2)}"` : ""}></span>`).join("")}</div>`;
+  }
+
+  $("badge-index").textContent = `${I.children.length} extraits · ${I.parents.length} parents · ${I.dims} dimensions`;
+  $("titre-modele").textContent = `${I.modele_demo} (production : ${I.modele_prod})`;
+  $("suggestions").innerHTML = QUESTIONS.map((q) => `<button type="button">${echapper(q)}</button>`).join("");
+  $("legende-docs").innerHTML = Object.values(DOCS).map((d) => `<span><i style="background:${d.couleur}"></i>${echapper(d.titre)}${d.owner !== "global" ? " (réservé)" : ""}</span>`).join("");
+  $("matrice").innerHTML = kids.map((c) =>
+    `<div class="emb-ligne"><span class="lib" title="${echapper(c.text)}"><span class="pt" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${DOCS[c.doc].couleur}"></span>${echapper(nom(c))}</span>${vecteur(c.emb)}</div>`).join("");
+
+  function etape(n) {
+    document.querySelectorAll("#etapes li").forEach((li) => {
+      const e = +li.dataset.e;
+      li.className = e < n ? "faite" : e === n ? "encours" : "";
+    });
+    document.querySelectorAll(".bloc").forEach((b) => b.classList.toggle("visible", +b.dataset.b <= n));
+  }
+
+  function chercher(question) {
+    question = question.trim();
+    if (!question) return;
+    $("question").value = question;
+    minuteurs.forEach(clearTimeout); minuteurs = [];
+    const r = R.retrieve(question, profil);
+    $("resultats").hidden = false;
+    dessiner(r);
+    etape(1);
+    for (let n = 2; n <= 7; n++) minuteurs.push(setTimeout(() => etape(n), (n - 1) * 650));
+    try { history.replaceState(null, "", `?q=${encodeURIComponent(question)}${profil === "scolarite" ? "&profil=scolarite" : ""}`); } catch (e) {}
+  }
+
+  function dessiner(r) {
+    const visible = (c) => c.owner === "global" || c.owner === profil;
+    // 1. BM25
+    const toksVus = new Set();
+    $("jetons").innerHTML = r.bm25.detail.filter((d) => !toksVus.has(d.token) && toksVus.add(d.token)).map((d) =>
+      `<span class="jeton${d.df ? "" : " absent"}" title="${d.df} extrait(s) contiennent ce mot">${echapper(d.token)}<small>${d.df ? "idf " + fr(d.idf, 2) : "absent"}</small></span>`).join("");
+    const couleursMots = ["#f0b13c", "#5cc38a", "#6aa8f0", "#d880c8", "#f07167", "#c9a26b", "#7fd1d1", "#b3a6f0"];
+    const motsUtiles = [...new Set(r.bm25.detail.filter((d) => d.df).map((d) => d.token))];
+    const maxBm = Math.max(1e-9, ...r.bm25List.map((i) => r.bm25.scores[i]));
+    $("liste-bm25").innerHTML = r.bm25List.length ? r.bm25List.slice(0, 8).map((i, rang) => {
+      const parts = motsUtiles.map((m, k) => {
+        const p = r.bm25.detail.filter((d) => d.token === m).reduce((a, d) => a + d.parts[i], 0);
+        return p > 0 ? `<span style="width:${(100 * p / maxBm).toFixed(2)}%;background:${couleursMots[k % couleursMots.length]}" title="${echapper(m)} : +${fr(p, 3)}"></span>` : "";
+      }).join("");
+      return `<div class="ligne"><span class="rg">${rang + 1}</span><span class="lib" title="${echapper(kids[i].text)}">${echapper(DOCS[kids[i].doc].titre)} <i>${kids[i].loc}</i></span><div class="piste">${parts}</div><span class="val">${fr(r.bm25.scores[i], 3)}</span></div>`;
+    }).join("") + (r.bm25List.length > 8 ? `<p class="vide">… et ${r.bm25List.length - 8} autre(s) extrait(s) avec un score positif.</p>` : "")
+      : `<p class="vide">Aucun mot de la question n'apparaît dans les documents : BM25 ne trouve rien. La recherche dense, elle, répond quand même.</p>`;
+    $("legende-bm25").innerHTML = motsUtiles.map((m, k) => `<span><i style="background:${couleursMots[k % couleursMots.length]}"></i>${echapper(m)}</span>`).join("");
+
+    // 2. Embedding
+    $("vecteur-q").outerHTML = `<div class="vecteur grand emb-q" id="vecteur-q">${vecteur(r.embedding.vector, true).replace(/^<div[^>]*>|<\/div>$/g, "")}</div>`;
+    $("jetons-lsa").innerHTML = (r.embedding.tokens.length ? `<span class="jeton" style="border:0;background:none;padding-left:0">Termes reconnus :</span>` + [...new Set(r.embedding.tokens)].map((t) => `<span class="jeton">${echapper(t)}</span>`).join("") : "") +
+      (r.embedding.unknown.length ? [...new Set(r.embedding.unknown)].map((t) => `<span class="jeton absent" title="terme absent du vocabulaire du corpus">${echapper(t)}</span>`).join("") : "");
+
+    // 3. Cosinus
+    $("liste-dense").innerHTML = r.dense.slice(0, 8).map((i, rang) =>
+      `<div class="emb-ligne"><span class="rg" style="color:var(--texte-2);text-align:right">${rang + 1}</span><span class="lib" title="${echapper(kids[i].text)}">${echapper(DOCS[kids[i].doc].titre)} <i style="font-style:normal;color:var(--texte-2)">${kids[i].loc}</i></span>${vecteur(kids[i].emb)}<span class="val">${fr(r.cos[i], 3)}</span></div>`).join("") +
+      `<p class="vide" style="margin:8px 0 0">${r.dense.length} extraits classés au total${profil === "candidat" ? " (la note interne est exclue de votre recherche)" : ""}.</p>`;
+
+    // 4. Carte 2D
+    const pts = kids.map((c) => c.xy).concat([r.qxy]);
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    const W = 480, H = 330, M = 26;
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+    const X = (x) => M + (W - 2 * M) * (x - minX) / ((maxX - minX) || 1);
+    const Y = (y) => H - M - (H - 2 * M) * (y - minY) / ((maxY - minY) || 1);
+    const retenus = new Set(r.contexts.map((c) => c.child.id));
+    const [qx, qy] = [X(r.qxy[0]), Y(r.qxy[1])];
+    let svg = `<svg class="carte2d" viewBox="0 0 ${W} ${H}" role="img" aria-label="Carte 2D des extraits et de la question">`;
+    kids.forEach((c) => { if (retenus.has(c.id)) svg += `<line x1="${qx}" y1="${qy}" x2="${X(c.xy[0])}" y2="${Y(c.xy[1])}" stroke="${DOCS[c.doc].couleur}" stroke-width="1.5" stroke-dasharray="4 3"/>`; });
+    kids.forEach((c) => {
+      const ok = visible(c), sel = retenus.has(c.id);
+      svg += `<circle cx="${X(c.xy[0]).toFixed(1)}" cy="${Y(c.xy[1]).toFixed(1)}" r="${sel ? 7 : 5}" fill="${ok ? DOCS[c.doc].couleur : "none"}" stroke="${DOCS[c.doc].couleur}" stroke-width="${sel ? 2.5 : 1.2}" opacity="${ok ? (sel ? 1 : 0.75) : 0.6}"><title>${echapper(nom(c))}${ok ? "" : " (masqué pour vous)"} — cosinus ${fr(r.cos[kids.indexOf(c)], 3)}</title></circle>`;
+    });
+    const star = (cx, cy, R1, R2) => { let p = ""; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? R2 : R1; p += `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)} `; } return p; };
+    svg += `<polygon points="${star(qx, qy, 11, 4.5)}" fill="var(--texte)" stroke="var(--fond)" stroke-width="1.5"><title>Votre question</title></polygon>`;
+    svg += `<text x="${Math.min(qx + 13, W - 60)}" y="${qy + 4}" style="fill:var(--texte);font-weight:600">question</text></svg>`;
+    $("carte").innerHTML = svg;
+
+    // 5. RRF
+    const topIds = new Map(r.top.map((t, k) => [t.idx, t]));
+    $("table-rrf").innerHTML = r.fused.slice(0, 10).map((f, k) => {
+      const c = kids[f.idx], t = topIds.get(f.idx);
+      const cls = t ? (t.dedup ? "doublon" : "retenu") : "";
+      return `<tr class="${cls}"><td>${k + 1}</td><td title="${echapper(c.text)}"><span class="pt" style="background:${DOCS[c.doc].couleur}"></span>${echapper(nom(c))}${t && t.dedup ? " <small>(même parent, écarté)</small>" : ""}</td>` +
+        `<td class="num">${f.rankDense ?? "—"}</td><td class="num">${f.rankDense ? fr(f.partDense, 5) : "—"}</td>` +
+        `<td class="num">${f.rankBm25 ?? "—"}</td><td class="num">${f.rankBm25 ? fr(f.partBm25, 5) : "—"}</td><td class="num"><b>${fr(f.score, 5)}</b></td></tr>`;
+    }).join("");
+
+    // 6. Contextes
+    $("contextes").innerHTML = r.contexts.map((ctx, k) => {
+      const p = ctx.parent, c = ctx.child;
+      const a = Math.max(0, c.start - p.start), b = Math.min(p.text.length, c.end - p.start);
+      const texte = echapper(p.text.slice(0, a)) + "<mark>" + echapper(p.text.slice(a, b)) + "</mark>" + echapper(p.text.slice(b));
+      return `<div class="contexte"><div class="cite"><span>[${k + 1}] <b>${echapper(DOCS[c.doc].titre)}</b> · ${p.loc} <span style="color:var(--texte-2)">(extrait ${c.loc})</span></span><span style="font:12px var(--mono);color:var(--texte-2)">RRF ${fr(ctx.score, 5)} · ${p.text.length} caractères</span></div><p>${texte}</p></div>`;
+    }).join("");
+    // Fait défiler chaque contexte jusqu'à l'extrait surligné
+    document.querySelectorAll("#contextes p").forEach((el) => {
+      const m = el.querySelector("mark");
+      if (m) el.scrollTop = Math.max(0, m.offsetTop - el.offsetTop - 30);
+    });
+  }
+
+  $("suggestions").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) chercher(b.textContent); });
+  $("formulaire").addEventListener("submit", (e) => { e.preventDefault(); chercher($("question").value); });
+  document.querySelectorAll(".bascule button").forEach((b) => b.addEventListener("click", () => {
+    profil = b.dataset.profil;
+    document.querySelectorAll(".bascule button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("note-profil").textContent = profil === "candidat"
+      ? "La note interne de la scolarité vous est masquée (cloisonnement par utilisateur)."
+      : "Vous voyez aussi la note interne réservée aux agents.";
+    if ($("question").value) chercher($("question").value);
+  }));
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("profil") === "scolarite") document.querySelector('[data-profil="scolarite"]').click();
+  chercher(params.get("q") || QUESTIONS[0]);
+})();
+</script>
+</body>
+</html>

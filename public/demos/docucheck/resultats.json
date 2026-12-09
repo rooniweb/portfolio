@@ -1,0 +1,3422 @@
+{
+ "ecole": "Institut Supérieur Baobab (établissement fictif)",
+ "genere_le": "2026-12-09",
+ "seuil": 0.8,
+ "poids": {
+  "complete": 0.4,
+  "consistent": 0.35,
+  "no_errors": 0.15,
+  "no_warnings": 0.1
+ },
+ "dossiers": [
+  {
+   "id": "ISB-2027-0001",
+   "candidat": "Awa Ndiaye",
+   "filiere": "Licence Data et IA",
+   "depose": "2027-05-04 09:12",
+   "scenario": "Dossier complet et cohérent",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Ndiaye"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Awa"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 03/02/2006"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : 5 rue des Manguiers, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Data et IA"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Ndiaye",
+      "prenom": "Awa",
+      "date_naissance": "2006-02-03",
+      "adresse": "5 rue des Manguiers, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ndiaye",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Ndiaye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Awa",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Awa"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-02-03",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 03/02/2006"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "5 rue des Manguiers, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : 5 rue des Manguiers, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : NDIAYE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Awa"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 03/02/2006"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1001"
+      }
+     ],
+     "champs": {
+      "nom": "Ndiaye",
+      "prenom": "Awa",
+      "date_naissance": "2006-02-03",
+      "numero_piece": "FICTIF-1001"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ndiaye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : NDIAYE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Awa",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Awa"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-02-03",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 03/02/2006"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1001",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1001"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : NDIAYE Awa"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 14,25/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Ndiaye",
+      "prenom": "Awa",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 14.25
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ndiaye",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : NDIAYE Awa"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Awa",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : NDIAYE Awa"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "14.25",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Moyenne générale : 14,25/20 — Admis"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Awa Ndiaye"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : 5 rue des Manguiers, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Ndiaye",
+      "prenom": "Awa",
+      "adresse": "5 rue des Manguiers, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ndiaye",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Awa Ndiaye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Awa",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Awa Ndiaye"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "5 rue des Manguiers, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : 5 rue des Manguiers, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": true
+   },
+   "decision": "conforme",
+   "confiance": 1.0,
+   "revue_humaine": false,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 1.0,
+    "no_errors": 1.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0002",
+   "candidat": "Mariama Sène",
+   "filiere": "Licence Génie logiciel",
+   "depose": "2027-05-06 17:40",
+   "scenario": "Variantes d'écriture tolérées (Sène / SENE, ponctuation)",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Sène"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Mariama"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 21/11/2005"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Cité Keur Gorgui, villa 12, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Génie logiciel"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Sène",
+      "prenom": "Mariama",
+      "date_naissance": "2005-11-21",
+      "adresse": "Cité Keur Gorgui, villa 12, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Sène",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Sène"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Mariama",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Mariama"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-11-21",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 21/11/2005"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Cité Keur Gorgui, villa 12, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Cité Keur Gorgui, villa 12, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : SENE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Mariama"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 21/11/2005"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1002"
+      }
+     ],
+     "champs": {
+      "nom": "SENE",
+      "prenom": "Mariama",
+      "date_naissance": "2005-11-21",
+      "numero_piece": "FICTIF-1002"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "SENE",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : SENE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Mariama",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Mariama"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-11-21",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 21/11/2005"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1002",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1002"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : SÈNE Mariama"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2025"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 13,5/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Sène",
+      "prenom": "Mariama",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2025,
+      "moyenne": 13.5
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Sène",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : SÈNE Mariama"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Mariama",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : SÈNE Mariama"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2025",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2025"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "13.5",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Moyenne générale : 13,5/20 — Admis"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Mariama Sène"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Cite Keur Gorgui villa 12 Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Sène",
+      "prenom": "Mariama",
+      "adresse": "Cite Keur Gorgui villa 12 Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Sène",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Mariama Sène"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Mariama",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Mariama Sène"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Cite Keur Gorgui villa 12 Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Cite Keur Gorgui villa 12 Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": true
+   },
+   "decision": "conforme",
+   "confiance": 1.0,
+   "revue_humaine": false,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 1.0,
+    "no_errors": 1.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0003",
+   "candidat": "Moussa Diallo",
+   "filiere": "Licence Réseaux et cybersécurité",
+   "depose": "2027-05-07 11:03",
+   "scenario": "Pièce d'identité manquante",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Diallo"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Moussa"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 14/07/2006"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Quartier Escale, rue 3, Thiès"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Réseaux et cybersécurité"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Diallo",
+      "prenom": "Moussa",
+      "date_naissance": "2006-07-14",
+      "adresse": "Quartier Escale, rue 3, Thiès",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diallo",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Diallo"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Moussa",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Moussa"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-07-14",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 14/07/2006"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Quartier Escale, rue 3, Thiès",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Quartier Escale, rue 3, Thiès"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : DIALLO Moussa"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 12,75/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Diallo",
+      "prenom": "Moussa",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 12.75
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diallo",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : DIALLO Moussa"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Moussa",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : DIALLO Moussa"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "12.75",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Moyenne générale : 12,75/20 — Admis"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Moussa Diallo"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Quartier Escale, rue 3, Thiès"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Diallo",
+      "prenom": "Moussa",
+      "adresse": "Quartier Escale, rue 3, Thiès"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diallo",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Moussa Diallo"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Moussa",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Moussa Diallo"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Quartier Escale, rue 3, Thiès",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Quartier Escale, rue 3, Thiès"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "message": "Pièce obligatoire absente : piece_identite",
+     "severity": "error",
+     "piece": null,
+     "page": null,
+     "champ": null,
+     "evidence": []
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ko"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "na"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": false,
+    "coherent": true
+   },
+   "decision": "incomplet",
+   "confiance": 0.45,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 0.0,
+    "consistent": 1.0,
+    "no_errors": 0.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0004",
+   "candidat": "Khady Fall",
+   "filiere": "Licence Data et IA",
+   "depose": "2027-05-09 08:55",
+   "scenario": "Nom différent sur la pièce d'identité",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Fall"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Khady"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 30/01/2006"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Sicap Liberté 4, n° 210, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Data et IA"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Fall",
+      "prenom": "Khady",
+      "date_naissance": "2006-01-30",
+      "adresse": "Sicap Liberté 4, n° 210, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Fall",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Fall"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Khady",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Khady"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-01-30",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 30/01/2006"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Sicap Liberté 4, n° 210, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Sicap Liberté 4, n° 210, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : FAYE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Khady"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 30/01/2006"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1004"
+      }
+     ],
+     "champs": {
+      "nom": "Faye",
+      "prenom": "Khady",
+      "date_naissance": "2006-01-30",
+      "numero_piece": "FICTIF-1004"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Faye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : FAYE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Khady",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Khady"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-01-30",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 30/01/2006"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1004",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1004"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : FALL Khady"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 15,0/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Fall",
+      "prenom": "Khady",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 15.0
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Fall",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : FALL Khady"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Khady",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : FALL Khady"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "15.0",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Khady Fall"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Sicap Liberté 4, n° 210, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Fall",
+      "prenom": "Khady",
+      "adresse": "Sicap Liberté 4, n° 210, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Fall",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Khady Fall"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Khady",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Khady Fall"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Sicap Liberté 4, n° 210, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Sicap Liberté 4, n° 210, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "MISMATCH_NOM",
+     "message": "Nom différent entre formulaire.pdf (Fall) et cni.pdf (Faye)",
+     "severity": "error",
+     "piece": "cni.pdf",
+     "page": 1,
+     "champ": "nom",
+     "evidence": [
+      {
+       "champ": "nom",
+       "valeur": "Fall",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Fall"
+      },
+      {
+       "champ": "nom",
+       "valeur": "Faye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : FAYE"
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ko"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": false
+   },
+   "decision": "a_verifier",
+   "confiance": 0.5,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 0.0,
+    "no_errors": 0.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0005",
+   "candidat": "Ibrahima Ba",
+   "filiere": "Licence Génie logiciel",
+   "depose": "2027-05-11 14:27",
+   "scenario": "Date de naissance incohérente",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Ba"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Ibrahima"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 12/04/2005"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Médina, rue 22 x 15, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Génie logiciel"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Ba",
+      "prenom": "Ibrahima",
+      "date_naissance": "2005-04-12",
+      "adresse": "Médina, rue 22 x 15, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ba",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ibrahima",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Ibrahima"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-04-12",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 12/04/2005"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Médina, rue 22 x 15, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Médina, rue 22 x 15, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : BA"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Ibrahima"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 04/12/2005"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1005"
+      }
+     ],
+     "champs": {
+      "nom": "Ba",
+      "prenom": "Ibrahima",
+      "date_naissance": "2005-12-04",
+      "numero_piece": "FICTIF-1005"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ba",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : BA"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ibrahima",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Ibrahima"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-12-04",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 04/12/2005"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1005",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1005"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : BA Ibrahima"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2025"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 11,8/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Ba",
+      "prenom": "Ibrahima",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2025,
+      "moyenne": 11.8
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ba",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ibrahima",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : BA Ibrahima"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2025",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2025"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "11.8",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Moyenne générale : 11,8/20 — Admis"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Ibrahima Ba"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Médina, rue 22 x 15, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Ba",
+      "prenom": "Ibrahima",
+      "adresse": "Médina, rue 22 x 15, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Ba",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Ibrahima Ba"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ibrahima",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Ibrahima Ba"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Médina, rue 22 x 15, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Médina, rue 22 x 15, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "message": "Date de naissance différente : 2005-04-12 (formulaire) vs 2005-12-04 (identité)",
+     "severity": "error",
+     "piece": "cni.pdf",
+     "page": 1,
+     "champ": "date_naissance",
+     "evidence": [
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-04-12",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 12/04/2005"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2005-12-04",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 04/12/2005"
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ko"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": false
+   },
+   "decision": "a_verifier",
+   "confiance": 0.5,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 0.0,
+    "no_errors": 0.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0006",
+   "candidat": "Cheikh Diop",
+   "filiere": "Licence Data et IA",
+   "depose": "2027-05-12 10:18",
+   "scenario": "Adresse différente sur le justificatif (hébergement)",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Diop"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Cheikh"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 02/09/2006"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Parcelles Assainies, unité 14, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Data et IA"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Diop",
+      "prenom": "Cheikh",
+      "date_naissance": "2006-09-02",
+      "adresse": "Parcelles Assainies, unité 14, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diop",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Diop"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Cheikh",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Cheikh"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-09-02",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 02/09/2006"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Parcelles Assainies, unité 14, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Parcelles Assainies, unité 14, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : DIOP"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Cheikh"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 02/09/2006"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1006"
+      }
+     ],
+     "champs": {
+      "nom": "Diop",
+      "prenom": "Cheikh",
+      "date_naissance": "2006-09-02",
+      "numero_piece": "FICTIF-1006"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diop",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : DIOP"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Cheikh",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Cheikh"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-09-02",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 02/09/2006"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1006",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1006"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : DIOP Cheikh"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 13,0/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Diop",
+      "prenom": "Cheikh",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 13.0
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diop",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : DIOP Cheikh"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Cheikh",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : DIOP Cheikh"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "13.0",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Cheikh Diop"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : 12 avenue Lamine Guèye, Saint-Louis"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Diop",
+      "prenom": "Cheikh",
+      "adresse": "12 avenue Lamine Guèye, Saint-Louis"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Diop",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Cheikh Diop"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Cheikh",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Cheikh Diop"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "12 avenue Lamine Guèye, Saint-Louis",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : 12 avenue Lamine Guèye, Saint-Louis"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "MISMATCH_ADRESSE",
+     "message": "Adresse peu cohérente entre le formulaire et le justificatif de domicile",
+     "severity": "warning",
+     "piece": "justificatif-domicile.pdf",
+     "page": 1,
+     "champ": "adresse",
+     "evidence": [
+      {
+       "champ": "adresse",
+       "valeur": "Parcelles Assainies, unité 14, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Parcelles Assainies, unité 14, Dakar"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "12 avenue Lamine Guèye, Saint-Louis",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : 12 avenue Lamine Guèye, Saint-Louis"
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ko"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": false
+   },
+   "decision": "a_verifier",
+   "confiance": 0.55,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 0.0,
+    "no_errors": 1.0,
+    "no_warnings": 0.0
+   }
+  },
+  {
+   "id": "ISB-2027-0007",
+   "candidat": "Aminata Gueye",
+   "filiere": "Licence Réseaux et cybersécurité",
+   "depose": "2027-05-15 16:02",
+   "scenario": "Année d'obtention dans le futur",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Gueye"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Aminata"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 18/03/2007"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : HLM Grand Yoff, villa 87, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Réseaux et cybersécurité"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Gueye",
+      "prenom": "Aminata",
+      "date_naissance": "2007-03-18",
+      "adresse": "HLM Grand Yoff, villa 87, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Gueye",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Gueye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Aminata",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Aminata"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2007-03-18",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 18/03/2007"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "HLM Grand Yoff, villa 87, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : HLM Grand Yoff, villa 87, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : GUEYE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Aminata"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 18/03/2007"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1007"
+      }
+     ],
+     "champs": {
+      "nom": "Gueye",
+      "prenom": "Aminata",
+      "date_naissance": "2007-03-18",
+      "numero_piece": "FICTIF-1007"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Gueye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : GUEYE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Aminata",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Aminata"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2007-03-18",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 18/03/2007"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1007",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1007"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : GUEYE Aminata"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2028"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 14,0/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Gueye",
+      "prenom": "Aminata",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2028,
+      "moyenne": 14.0
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Gueye",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : GUEYE Aminata"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Aminata",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : GUEYE Aminata"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2028",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2028"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "14.0",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Aminata Gueye"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : HLM Grand Yoff, villa 87, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Gueye",
+      "prenom": "Aminata",
+      "adresse": "HLM Grand Yoff, villa 87, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Gueye",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Aminata Gueye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Aminata",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Aminata Gueye"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "HLM Grand Yoff, villa 87, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : HLM Grand Yoff, villa 87, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "message": "Année d'obtention 2028 est dans le futur",
+     "severity": "error",
+     "piece": "releve-bac.pdf",
+     "page": 1,
+     "champ": "annee_obtention",
+     "evidence": [
+      {
+       "champ": "annee_obtention",
+       "valeur": "2028",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2028"
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ko"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": true
+   },
+   "decision": "a_verifier",
+   "confiance": 0.85,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 1.0,
+    "no_errors": 0.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0008",
+   "candidat": "Fatou Binetou Mbaye",
+   "filiere": "Licence Génie logiciel",
+   "depose": "2027-05-18 12:44",
+   "scenario": "Moyenne mal lue par l'extraction (provenance introuvable)",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "INSTITUT SUPÉRIEUR BAOBAB — FORMULAIRE D'INSCRIPTION 2027 (document fictif)"
+      },
+      {
+       "page": 1,
+       "texte": "Nom : Mbaye"
+      },
+      {
+       "page": 1,
+       "texte": "Prénom(s) : Fatou Binetou"
+      },
+      {
+       "page": 1,
+       "texte": "Date de naissance : 25/06/2006"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse : Ouakam, cité Comico, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Diplôme d'accès : Baccalauréat"
+      },
+      {
+       "page": 1,
+       "texte": "Filière demandée : Licence Génie logiciel"
+      },
+      {
+       "page": 2,
+       "texte": "Je certifie l'exactitude des informations fournies. Signature du candidat."
+      }
+     ],
+     "champs": {
+      "nom": "Mbaye",
+      "prenom": "Fatou Binetou",
+      "date_naissance": "2006-06-25",
+      "adresse": "Ouakam, cité Comico, Dakar",
+      "diplome": "Baccalauréat"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Mbaye",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Nom : Mbaye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Fatou Binetou",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénom(s) : Fatou Binetou"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-06-25",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Date de naissance : 25/06/2006"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Ouakam, cité Comico, Dakar",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse : Ouakam, cité Comico, Dakar"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "formulaire.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Diplôme d'accès : Baccalauréat"
+      }
+     ]
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : MBAYE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Fatou  Binetou"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 25/06/2006"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1008"
+      }
+     ],
+     "champs": {
+      "nom": "MBAYE",
+      "prenom": "Fatou  Binetou",
+      "date_naissance": "2006-06-25",
+      "numero_piece": "FICTIF-1008"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "MBAYE",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : MBAYE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Fatou  Binetou",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Fatou  Binetou"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-06-25",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 25/06/2006"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1008",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1008"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : MBAYE fatou binetou"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 12,5/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Mbaye",
+      "prenom": "fatou binetou",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 17.5
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Mbaye",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : MBAYE fatou binetou"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "fatou binetou",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : MBAYE fatou binetou"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "17.5",
+       "piece": "releve-bac.pdf",
+       "found": false,
+       "page": null,
+       "bbox": null,
+       "extrait": null
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Fatou Binetou Mbaye"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Ouakam, cité Comico, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Mbaye",
+      "prenom": "Fatou Binetou",
+      "adresse": "Ouakam, cité Comico, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Mbaye",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Fatou Binetou Mbaye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Fatou Binetou",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Fatou Binetou Mbaye"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Ouakam, cité Comico, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Ouakam, cité Comico, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "CHAMP_NON_LOCALISE",
+     "message": "Valeur extraite '17.5' (moyenne) introuvable dans le texte de releve-bac.pdf",
+     "severity": "info",
+     "piece": "releve-bac.pdf",
+     "page": null,
+     "champ": "moyenne",
+     "evidence": [
+      {
+       "champ": "moyenne",
+       "valeur": "17.5",
+       "piece": "releve-bac.pdf",
+       "found": false,
+       "page": null,
+       "bbox": null,
+       "extrait": null
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": true
+   },
+   "decision": "conforme",
+   "confiance": 1.0,
+   "revue_humaine": false,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 1.0,
+    "no_errors": 1.0,
+    "no_warnings": 1.0
+   }
+  },
+  {
+   "id": "ISB-2027-0009",
+   "candidat": "Ousmane Faye",
+   "filiere": "Licence Data et IA",
+   "depose": "2027-05-20 09:31",
+   "scenario": "Formulaire illisible et nom incohérent entre identité et relevé",
+   "pieces": [
+    {
+     "type": "formulaire_inscription",
+     "fichier": "formulaire.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "▒▒▒ ▓▓ ░░▒ ▓▒░ — scan flou, contraste insuffisant ▒▒▓░"
+      }
+     ],
+     "champs": {},
+     "provenance": []
+    },
+    {
+     "type": "piece_identite",
+     "fichier": "cni.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "RÉPUBLIQUE FICTIVE — CARTE NATIONALE D'IDENTITÉ (spécimen)"
+      },
+      {
+       "page": 1,
+       "texte": "NOM : FAYE"
+      },
+      {
+       "page": 1,
+       "texte": "Prénoms : Ousmane"
+      },
+      {
+       "page": 1,
+       "texte": "Né(e) le : 08/10/2006"
+      },
+      {
+       "page": 1,
+       "texte": "N° : FICTIF-1009"
+      }
+     ],
+     "champs": {
+      "nom": "Faye",
+      "prenom": "Ousmane",
+      "date_naissance": "2006-10-08",
+      "numero_piece": "FICTIF-1009"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Faye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : FAYE"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ousmane",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Prénoms : Ousmane"
+      },
+      {
+       "champ": "date_naissance",
+       "valeur": "2006-10-08",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Né(e) le : 08/10/2006"
+      },
+      {
+       "champ": "numero_piece",
+       "valeur": "FICTIF-1009",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "N° : FICTIF-1009"
+      }
+     ]
+    },
+    {
+     "type": "releve_notes",
+     "fichier": "releve-bac.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "page": 1,
+       "texte": "Candidat : SARR Ousmane"
+      },
+      {
+       "page": 1,
+       "texte": "Série : S2 — Session 2026"
+      },
+      {
+       "page": 1,
+       "texte": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      },
+      {
+       "page": 1,
+       "texte": "Moyenne générale : 12,0/20 — Admis"
+      }
+     ],
+     "champs": {
+      "nom": "Sarr",
+      "prenom": "Ousmane",
+      "diplome": "Baccalauréat",
+      "annee_obtention": 2026,
+      "moyenne": 12.0
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Sarr",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : SARR Ousmane"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ousmane",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : SARR Ousmane"
+      },
+      {
+       "champ": "diplome",
+       "valeur": "Baccalauréat",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "OFFICE FICTIF DU BACCALAURÉAT — RELEVÉ DE NOTES"
+      },
+      {
+       "champ": "annee_obtention",
+       "valeur": "2026",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Série : S2 — Session 2026"
+      },
+      {
+       "champ": "moyenne",
+       "valeur": "12.0",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Mathématiques 15/20 · Sciences physiques 14/20 · Français 12/20 · Anglais 13/20"
+      }
+     ]
+    },
+    {
+     "type": "justificatif_domicile",
+     "fichier": "justificatif-domicile.pdf",
+     "lignes": [
+      {
+       "page": 1,
+       "texte": "SOCIÉTÉ FICTIVE DES EAUX — FACTURE"
+      },
+      {
+       "page": 1,
+       "texte": "Titulaire : Ousmane Faye"
+      },
+      {
+       "page": 1,
+       "texte": "Adresse de consommation : Keur Massar, cité Aldiana, Dakar"
+      },
+      {
+       "page": 1,
+       "texte": "Période : mai 2027 — Montant : 8 450 F CFA"
+      }
+     ],
+     "champs": {
+      "nom": "Faye",
+      "prenom": "Ousmane",
+      "adresse": "Keur Massar, cité Aldiana, Dakar"
+     },
+     "provenance": [
+      {
+       "champ": "nom",
+       "valeur": "Faye",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Ousmane Faye"
+      },
+      {
+       "champ": "prenom",
+       "valeur": "Ousmane",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Titulaire : Ousmane Faye"
+      },
+      {
+       "champ": "adresse",
+       "valeur": "Keur Massar, cité Aldiana, Dakar",
+       "piece": "justificatif-domicile.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Adresse de consommation : Keur Massar, cité Aldiana, Dakar"
+      }
+     ]
+    }
+   ],
+   "anomalies": [
+    {
+     "code": "MISMATCH_NOM",
+     "message": "Nom différent entre cni.pdf (Faye) et releve-bac.pdf (Sarr)",
+     "severity": "error",
+     "piece": "releve-bac.pdf",
+     "page": 1,
+     "champ": "nom",
+     "evidence": [
+      {
+       "champ": "nom",
+       "valeur": "Faye",
+       "piece": "cni.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "NOM : FAYE"
+      },
+      {
+       "champ": "nom",
+       "valeur": "Sarr",
+       "piece": "releve-bac.pdf",
+       "found": true,
+       "page": 1,
+       "bbox": null,
+       "extrait": "Candidat : SARR Ousmane"
+      }
+     ]
+    }
+   ],
+   "controles": [
+    {
+     "code": "MISSING_FORMULAIRE_INSCRIPTION",
+     "libelle": "Formulaire d'inscription présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_PIECE_IDENTITE",
+     "libelle": "Pièce d'identité présente",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_RELEVE_NOTES",
+     "libelle": "Relevé de notes présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISSING_JUSTIFICATIF_DOMICILE",
+     "libelle": "Justificatif de domicile présent",
+     "article": "Art. 3",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_NOM",
+     "libelle": "Même nom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ko"
+    },
+    {
+     "code": "MISMATCH_PRENOM",
+     "libelle": "Même prénom sur toutes les pièces",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_DATE_NAISSANCE",
+     "libelle": "Même date de naissance (formulaire / identité)",
+     "article": "Art. 4",
+     "statut": "ok"
+    },
+    {
+     "code": "INVALID_ANNEE_DIPLOME",
+     "libelle": "Année d'obtention non future",
+     "article": "Art. 5",
+     "statut": "ok"
+    },
+    {
+     "code": "MISMATCH_ADRESSE",
+     "libelle": "Adresse cohérente avec le justificatif",
+     "article": "Art. 6",
+     "statut": "ok"
+    }
+   ],
+   "verification": {
+    "complet": true,
+    "coherent": false
+   },
+   "decision": "a_verifier",
+   "confiance": 0.5,
+   "revue_humaine": true,
+   "signaux": {
+    "complete": 1.0,
+    "consistent": 0.0,
+    "no_errors": 0.0,
+    "no_warnings": 1.0
+   }
+  }
+ ]
+}

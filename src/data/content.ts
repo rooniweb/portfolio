@@ -364,6 +364,9 @@ const migroo: Case = {
   },
   status: 'pilot',
   tags: ['Python', 'FastAPI', 'Qdrant'],
+  links: [
+    { label: { en: 'Try the demo', fr: 'Essayer la démo' }, url: '/demos/migroo/' },
+  ],
   extra: 'chain',
   problem: {
     en: 'A document assistant cannot cite its source when documents are indexed as blocks, with no provenance.',
@@ -518,7 +521,10 @@ const docucheck: Case = {
   },
   status: 'poc',
   tags: ['Python', 'FastAPI', 'Pydantic', 'Tesseract OCR', 'pytest'],
-  links: [{ label: { en: 'Code (poc branch)', fr: 'Code (branche poc)' }, url: 'https://github.com/rooniweb/docucheck/tree/poc/poc' }],
+  links: [
+    { label: { en: 'Try the demo', fr: 'Essayer la démo' }, url: '/demos/docucheck/' },
+    { label: { en: 'Code (poc branch)', fr: 'Code (branche poc)' }, url: 'https://github.com/rooniweb/docucheck/tree/poc/poc' },
+  ],
   problem: {
     en: 'A higher-education institution receives registration files as PDFs (form, ID card, transcript, proof of address) that must be checked piece by piece.',
     fr: 'Un établissement d’enseignement supérieur reçoit des dossiers d’inscription en PDF (formulaire, pièce d’identité, relevé de notes, justificatif de domicile) à contrôler pièce par pièce.',
