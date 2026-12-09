@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocuCheck — démo de contrôle de dossiers</title>
+<meta name="description" content="Démonstration de DocuCheck : la file des dossiers d'inscription d'une école fictive, traités par le vrai code de vérification et de décision de DocuCheck, avec la provenance de chaque champ et l'article du règlement appliqué.">
+<script>
+  if (window.self !== window.top) document.documentElement.classList.add("integre");
+  try { var th = localStorage.getItem("theme"); if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
+</script>
+<style>
+  @font-face { font-family: "Geist"; src: url("/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --fond: #0e0f11; --surface: #141619; --surface-2: #1a1d21; --bord: #2a2e34; --texte: #ebe8e1; --texte-2: #a39e94; --accent: #f0b13c; --accent-fond: rgba(240,177,60,0.12); --accent-texte: #f4bd57; --sur-accent: #0e0f11; --ok: #5cc38a; --ok-fond: #17321f; --ko: #f07167; --ko-fond: #3a1c1a; --info: #6aa8f0; --info-fond: #172538;
+    --papier: #f7f4ec; --encre: #1d1b17;
+    --rayon: 2px; --police: "Geist", system-ui, sans-serif; --mono: "Geist Mono", ui-monospace, Consolas, monospace;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --fond: #f5f3ee; --surface: #ffffff; --surface-2: #ece9e2; --bord: #d5d0c5; --texte: #17181b; --texte-2: #5a564e; --accent: #8a5800; --accent-fond: rgba(240,177,60,0.18); --accent-texte: #8a5800; --sur-accent: #ffffff; --ok: #2f7d4f; --ok-fond: #e6f3eb; --ko: #b42318; --ko-fond: #fdecea; --info: #1e64be; --info-fond: #e7f0fb;
+    --papier: #ffffff; --encre: #1d1b17;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 15px/1.5 var(--police); }
+  .page { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .integre .retour { display: none; }
+  .retour { display: inline-block; margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  .sous-titre { margin: 4px 0 0; color: var(--texte-2); max-width: 660px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--accent-fond); color: var(--accent-texte); }
+  .badge.neutre { background: var(--surface-2); color: var(--texte-2); }
+  .carte { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 16px; margin-bottom: 14px; }
+  .carte h2 { margin: 0 0 10px; font-size: 15px; }
+  .carte h2 small { font-weight: normal; color: var(--texte-2); font-size: 13px; margin-left: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat { background: var(--surface); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 10px 12px; }
+  .stat b { display: block; font-size: 24px; line-height: 1.1; }
+  .stat span { font-size: 12px; color: var(--texte-2); }
+  .grille { display: grid; grid-template-columns: 320px 1fr; gap: 14px; align-items: start; }
+  .file { position: sticky; top: 12px; }
+  .filtres { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--bord); background: var(--surface-2); color: var(--texte); padding: 8px 12px; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: var(--sur-accent); font-weight: bold; }
+  .filtres button { font-size: 12.5px; padding: 4px 10px; border-radius: 999px; background: var(--fond); }
+  .filtres button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-texte); }
+  .dossiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .dossiers button { width: 100%; text-align: left; display: grid; gap: 2px; padding: 9px 11px; background: var(--fond); }
+  .dossiers button[aria-current="true"] { border-color: var(--accent); background: var(--accent-fond); }
+  .dossiers .l1 { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+  .dossiers .l2 { font-size: 12px; color: var(--texte-2); }
+  .puce { flex: none; align-self: flex-start; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .puce.conforme { background: var(--ok-fond); color: var(--ok); }
+  .puce.a_verifier { background: var(--accent-fond); color: var(--accent-texte); }
+  .puce.incomplet { background: var(--ko-fond); color: var(--ko); }
+  .etapes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 14px; list-style: none; padding: 0; }
+  .etapes li { font-size: 12px; padding: 7px 9px; border-radius: 8px; background: var(--surface); border: 1px solid var(--bord); color: var(--texte-2); transition: border-color .25s, color .25s; }
+  .etapes li b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  .etapes li.faite { border-color: var(--ok); color: var(--texte); }
+  .etapes li.faite b { color: var(--ok); }
+  .etapes li.encours { border-color: var(--accent); color: var(--texte); }
+  .etapes li.encours b { color: var(--accent-texte); }
+  .entete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .entete h2 { font-size: 19px; margin: 0; }
+  .entete p { margin: 2px 0 0; color: var(--texte-2); font-size: 13px; }
+  .scenario { display: inline-block; margin-top: 8px; font-size: 13px; padding: 3px 9px; border-radius: 6px; background: var(--surface-2); }
+  .onglets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .onglets button { font-size: 13px; padding: 5px 10px; }
+  .onglets button[aria-selected="true"] { border-color: var(--accent); color: var(--accent-texte); }
+  .onglets button.absente { border-style: dashed; color: var(--ko); }
+  .piece { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .papier { background: var(--papier); color: var(--encre); border-radius: 4px; padding: 16px 18px; font: 12.5px/1.7 var(--mono); box-shadow: 0 1px 0 rgba(0,0,0,.2); min-height: 190px; position: relative; }
+  .papier .pg { position: absolute; right: 10px; bottom: 6px; font-size: 10px; opacity: .55; }
+  .papier div { border-radius: 3px; padding: 0 3px; margin: 0 -3px; transition: background .2s; }
+  .papier div.vise { background: rgba(240,177,60,.45); }
+  .papier .page2 { border-top: 1px dashed rgba(0,0,0,.25); margin-top: 8px; padding-top: 6px; }
+  .papier.absente { display: grid; place-items: center; text-align: center; color: #b42318; font-family: var(--police); font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--bord); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 600; font-size: 12px; }
+  tr.ligne-champ { cursor: default; }
+  tr.ligne-champ:hover td { background: var(--accent-fond); }
+  .prov { font-size: 12px; white-space: nowrap; }
+  .prov.ok { color: var(--ok); }
+  .prov.ko { color: var(--ko); font-weight: 600; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .deux > .carte { margin-bottom: 0; }
+  ul.controles { list-style: none; margin: 0; padding: 0; }
+  ul.controles li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--bord); font-size: 13.5px; align-items: center; opacity: 1; transition: opacity .2s; }
+  ul.controles li.attente { opacity: .25; }
+  ul.controles li:last-child { border-bottom: 0; }
+  .pastille { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: bold; }
+  .pastille.ok { background: var(--ok-fond); color: var(--ok); }
+  .pastille.ko { background: var(--ko-fond); color: var(--ko); }
+  .pastille.na { background: var(--surface-2); color: var(--texte-2); }
+  a.article { font-size: 12px; color: var(--accent-texte); white-space: nowrap; }
+  .anomalie { border-radius: 8px; padding: 9px 11px; font-size: 13.5px; margin-bottom: 8px; border-left: 3px solid; }
+  .anomalie.error { background: var(--ko-fond); border-color: var(--ko); }
+  .anomalie.warning { background: var(--accent-fond); border-color: var(--accent); }
+  .anomalie.info { background: var(--info-fond); border-color: var(--info); }
+  .anomalie code { font: 11.5px var(--mono); opacity: .85; }
+  .anomalie .preuves { margin-top: 5px; font: 12px var(--mono); color: var(--texte-2); }
+  .score { display: grid; gap: 6px; }
+  .signal { display: grid; grid-template-columns: 1fr 52px; gap: 8px; font-size: 13px; align-items: center; }
+  .jauge { position: relative; height: 20px; background: var(--surface-2); border-radius: 4px; margin: 10px 0 4px; }
+  .jauge .rempli { position: absolute; inset: 0 auto 0 0; border-radius: 4px; transition: width .6s; }
+  .jauge .seuil { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--texte); }
+  .jauge .seuil span { position: absolute; top: -18px; left: -22px; font-size: 11px; white-space: nowrap; color: var(--texte-2); }
+  .verdict { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+  .verdict.conforme { background: var(--ok-fond); color: var(--ok); }
+  .verdict.a_verifier { background: var(--accent-fond); color: var(--accent-texte); }
+  .verdict.incomplet { background: var(--ko-fond); color: var(--ko); }
+  ol.journal { margin: 0; padding-left: 18px; font-size: 13px; color: var(--texte-2); }
+  ol.journal li { margin-bottom: 3px; }
+  ol.journal b { color: var(--texte); font-weight: 600; }
+  .masque { visibility: hidden; }
+  footer { margin-top: 24px; font-size: 13px; color: var(--texte-2); }
+  footer a { color: var(--accent-texte); }
+  @media (max-width: 900px) {
+    .grille, .deux, .piece { grid-template-columns: 1fr; }
+    .file { position: static; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .etapes { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="retour" href="/projects/docucheck/" target="_top">Retour au portfolio</a>
+  <header>
+    <div>
+      <h1><span>DocuCheck</span> — la file des dossiers d'inscription</h1>
+      <p class="sous-titre">Campagne d'admission 2027 de l'Institut Supérieur Baobab, une école fictive. Ouvrez un dossier : chaque pièce, chaque champ extrait et sa provenance, chaque règle appliquée et la décision.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">École et candidats fictifs</span>
+      <span class="badge">Vérification et décision : vrai code DocuCheck</span>
+      <span class="badge neutre">Extraction simulée</span>
+    </div>
+  </header>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="grille">
+    <aside class="carte file">
+      <h2>File de traitement</h2>
+      <div class="filtres" id="filtres"></div>
+      <ul class="dossiers" id="dossiers"></ul>
+    </aside>
+
+    <main id="detail">
+      <ol class="etapes" id="etapes">
+        <li data-e="1"><b>1. Dépôt</b>4 pièces PDF</li>
+        <li data-e="2"><b>2. Lecture</b>Docling</li>
+        <li data-e="3"><b>3. Extraction</b>LLM, schéma Pydantic</li>
+        <li data-e="4"><b>4. Provenance</b>champ → ligne</li>
+        <li data-e="5"><b>5. Règles</b>art. 3 à 6</li>
+        <li data-e="6"><b>6. Décision</b>score, revue</li>
+      </ol>
+
+      <section class="carte">
+        <div class="entete">
+          <div>
+            <h2 id="d-titre"></h2>
+            <p id="d-sous"></p>
+            <span class="scenario" id="d-scenario"></span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="puce" id="d-puce"></span>
+            <button class="principal" id="rejouer" type="button">Rejouer le traitement</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="carte" id="bloc-pieces">
+        <h2>Pièces du dossier <small>survolez un champ pour voir d'où il vient</small></h2>
+        <div class="onglets" id="onglets" role="tablist"></div>
+        <div class="piece">
+          <div id="papier"></div>
+          <div>
+            <table><thead><tr><th>Champ extrait</th><th>Valeur</th><th>Provenance</th></tr></thead><tbody id="champs"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <div class="deux">
+        <section class="carte" id="bloc-regles">
+          <h2>Contrôles appliqués <small>chaque règle renvoie au règlement</small></h2>
+          <ul class="controles" id="controles"></ul>
+        </section>
+        <section class="carte" id="bloc-decision">
+          <h2>Décision <small>score de confiance pondéré</small></h2>
+          <div class="score" id="signaux"></div>
+          <div class="jauge"><div class="rempli" id="jauge"></div><div class="seuil" id="seuil"><span id="seuil-lib"></span></div></div>
+          <div class="verdict" id="verdict"></div>
+        </section>
+      </div>
+      <div style="height:14px"></div>
+      <div class="deux">
+        <section class="carte" id="bloc-anomalies">
+          <h2>Anomalies relevées <small>pièce, champ, page et preuve</small></h2>
+          <div id="anomalies"></div>
+        </section>
+        <section class="carte" id="bloc-journal">
+          <h2>Journal du traitement <small>rejoué</small></h2>
+          <ol class="journal" id="journal"></ol>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Ce qui est réel : la provenance (<code>provenance.locate_evidence</code>), les contrôles (<code>verifier.verify</code>) et la décision (<code>decision.decide</code>, seuil 0,80) sont calculés par le code de DocuCheck, sans modification, sur ces dossiers fictifs.
+    Ce qui est simulé : le texte des pièces (ce que Docling restituerait) et les champs extraits (ce que renverrait le LLM). Le dossier ISB-2027-0008 contient volontairement une moyenne mal lue, pour montrer le contrôle de provenance.
+    Les articles cités viennent du règlement fictif que la <a href="/demos/migroo/" target="_top">démo Migroo</a> sait interroger.
+    Code : <a href="https://github.com/rooniweb/docucheck" target="_blank" rel="noopener">github.com/rooniweb/docucheck</a>.
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const echapper = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fr = (x, d) => Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const DECISION = { conforme: "Conforme", a_verifier: "À vérifier", incomplet: "Incomplet" };
+  const PIECE = { formulaire_inscription: "Formulaire", piece_identite: "Pièce d'identité", releve_notes: "Relevé de notes", justificatif_domicile: "Justificatif de domicile" };
+  const ORDRE = Object.keys(PIECE);
+  const CHAMP = { nom: "Nom", prenom: "Prénom", date_naissance: "Date de naissance", adresse: "Adresse", diplome: "Diplôme", annee_obtention: "Année d'obtention", moyenne: "Moyenne", numero_piece: "N° de pièce" };
+  const SIGNAL = { complete: "Dossier complet", consistent: "Pièces cohérentes", no_errors: "Aucune anomalie bloquante", no_warnings: "Aucun avertissement" };
+  const QUESTION_ARTICLE = {
+    "Art. 3": "Quelles pièces faut-il fournir pour s'inscrire ?",
+    "Art. 4": "Mon nom est écrit sans accent sur ma carte d'identité, est-ce un problème ?",
+    "Art. 5": "Je n'ai pas encore mon relevé du bac, puis-je candidater ?",
+    "Art. 6": "Que se passe-t-il si mon adresse est différente sur le justificatif ?",
+    "Art. 8": "Qui décide si un dossier est accepté ?",
+  };
+  const lienArticle = (art) => `<a class="article" href="/demos/migroo/?q=${encodeURIComponent(QUESTION_ARTICLE[art])}" target="_top" title="Demander à Migroo ce que dit le règlement">${art} · règlement ↗</a>`;
+  let DATA, courant, filtre = "tous", minuteurs = [], onglet = null;
+
+  fetch("resultats.json").then((r) => r.json()).then((d) => {
+    DATA = d;
+    const D = d.dossiers, n = (k) => D.filter((x) => x.decision === k).length;
+    $("stats").innerHTML = [
+      [D.length, "dossiers déposés"], [n("conforme"), "conformes"], [n("a_verifier"), "à vérifier"],
+      [n("incomplet"), "incomplets"], [D.filter((x) => x.revue_humaine).length, "envoyés en revue humaine"],
+    ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+    $("filtres").innerHTML = [["tous", "Tous"], ["conforme", "Conformes"], ["a_verifier", "À vérifier"], ["incomplet", "Incomplets"]]
+      .map(([k, l]) => `<button type="button" data-f="${k}" aria-pressed="${k === "tous"}">${l}</button>`).join("");
+    $("seuil").style.left = `${d.seuil * 100}%`;
+    $("seuil-lib").textContent = `seuil ${fr(d.seuil, 2)}`;
+    listerFile();
+    const id = new URLSearchParams(location.search).get("dossier");
+    ouvrir(D.find((x) => x.id === id) || D[0], true);
+  });
+
+  function listerFile() {
+    const D = DATA.dossiers.filter((x) => filtre === "tous" || x.decision === filtre);
+    $("dossiers").innerHTML = D.map((x) =>
+      `<li><button type="button" data-id="${x.id}" aria-current="${courant && courant.id === x.id}">
+        <span class="l1"><span>${echapper(x.candidat)}</span><span class="puce ${x.decision}">${DECISION[x.decision]}</span></span>
+        <span class="l2">${x.id} · ${echapper(x.filiere)}</span>
+        <span class="l2">Confiance ${fr(x.confiance, 2)}${x.revue_humaine ? " · revue humaine" : " · automatique"}</span></button></li>`).join("");
+  }
+
+  function etape(n) {
+    document.querySelectorAll("#etapes li").forEach((li) => { const e = +li.dataset.e; li.className = e < n ? "faite" : e === n ? "encours" : ""; });
+  }
+
+  function ouvrir(x, anime) {
+    courant = x;
+    minuteurs.forEach(clearTimeout); minuteurs = [];
+    listerFile();
+    try { history.replaceState(null, "", `?dossier=${x.id}`); } catch (e) {}
+    $("d-titre").textContent = `${x.candidat}`;
+    $("d-sous").textContent = `${x.id} · ${x.filiere} · déposé le ${x.depose.replace(" ", " à ")}`;
+    $("d-scenario").textContent = `Cas illustré : ${x.scenario}`;
+    $("d-puce").className = `puce ${x.decision}`;
+    $("d-puce").textContent = DECISION[x.decision];
+    onglet = ORDRE.find((t) => x.pieces.some((p) => p.type === t));
+    dessinerPieces();
+    dessinerControles();
+    dessinerDecision();
+    dessinerAnomalies();
+    dessinerJournal();
+    if (anime) rejouer(); else montrerTout();
+  }
+
+  function dessinerPieces() {
+    const x = courant;
+    $("onglets").innerHTML = ORDRE.map((t) => {
+      const p = x.pieces.find((q) => q.type === t);
+      return `<button type="button" role="tab" data-t="${t}" aria-selected="${t === onglet}" class="${p ? "" : "absente"}">${PIECE[t]}${p ? "" : " (absente)"}</button>`;
+    }).join("");
+    const p = x.pieces.find((q) => q.type === onglet);
+    if (!p) {
+      $("papier").innerHTML = `<div class="papier absente">Pièce non déposée.<br>DocuCheck la signale manquante (art. 3).</div>`;
+      $("champs").innerHTML = `<tr><td colspan="3" style="color:var(--texte-2)">Aucun champ : la pièce est absente.</td></tr>`;
+      return;
+    }
+    let pagePrec = 1;
+    $("papier").innerHTML = `<div class="papier">${p.lignes.map((l, i) => {
+      const cls = l.page !== pagePrec ? "page2" : ""; pagePrec = l.page;
+      return `<div data-i="${i}" class="${cls}">${echapper(l.texte)}</div>`;
+    }).join("")}<span class="pg">${echapper(p.fichier)} · ${Math.max(...p.lignes.map((l) => l.page))} page(s)</span></div>`;
+    const prov = Object.fromEntries(p.provenance.map((e) => [e.champ, e]));
+    const lignes = Object.keys(CHAMP).filter((k) => k in prov || k in p.champs);
+    $("champs").innerHTML = lignes.length ? lignes.map((k) => {
+      const e = prov[k], v = p.champs[k];
+      const idx = e && e.found ? p.lignes.findIndex((l) => l.texte === e.extrait) : -1;
+      const aff = /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v).split("-").reverse().join("/") : typeof v === "number" ? fr(v, Number.isInteger(v) ? 0 : 2).replace(/\s/g, "") : v;
+      return `<tr class="ligne-champ" data-l="${idx}"><td>${CHAMP[k]}</td><td>${echapper(aff)}</td><td>${e ? (e.found
+        ? `<span class="prov ok">✓ page ${e.page ?? "?"}</span>`
+        : `<span class="prov ko">✗ introuvable</span>`) : ""}</td></tr>`;
+    }).join("") : `<tr><td colspan="3" style="color:var(--ko)">Aucun champ lisible : le document est illisible.</td></tr>`;
+  }
+
+  function dessinerControles() {
+    $("controles").innerHTML = courant.controles.map((c) =>
+      `<li><span class="pastille ${c.statut}">${c.statut === "ok" ? "✓" : c.statut === "ko" ? "✗" : "–"}</span><span>${echapper(c.libelle)}${c.statut === "na" ? ' <small style="color:var(--texte-2)">(non applicable : pièce absente)</small>' : ""}</span>${lienArticle(c.article)}</li>`).join("");
+  }
+
+  function dessinerDecision() {
+    const x = courant, poids = DATA.poids;
+    $("signaux").innerHTML = Object.keys(poids).map((k) => {
+      const ok = x.signaux[k] === 1;
+      return `<div class="signal"><span><span class="pastille ${ok ? "ok" : "ko"}" style="display:inline-grid;vertical-align:-5px;margin-right:6px">${ok ? "✓" : "✗"}</span>${SIGNAL[k]}</span><span style="text-align:right;font:12.5px var(--mono);color:${ok ? "var(--texte)" : "var(--texte-2)"}">${ok ? "+" : " "}${fr(poids[k], 2)}</span></div>`;
+    }).join("");
+    const coul = x.decision === "conforme" ? "var(--ok)" : x.decision === "incomplet" ? "var(--ko)" : "var(--accent)";
+    $("jauge").style.background = coul;
+    $("jauge").style.width = "0%";
+    $("jauge").dataset.w = `${x.confiance * 100}%`;
+    $("verdict").className = `verdict ${x.decision}`;
+    const raison = x.decision === "conforme"
+      ? "Score au-dessus du seuil et aucune anomalie bloquante : réponse automatique au candidat."
+      : x.decision === "incomplet" ? "Une pièce obligatoire manque : le candidat est invité à compléter son dossier (art. 9)."
+      : (x.confiance >= DATA.seuil ? "Le score dépasse le seuil, mais une anomalie bloquante impose un examen humain (art. 8)." : "Score sous le seuil : un agent de la scolarité examine le dossier (art. 8).");
+    $("verdict").innerHTML = `<b>${DECISION[x.decision]}</b> · confiance ${fr(x.confiance, 2)} · ${x.revue_humaine ? "revue humaine obligatoire" : "sans revue humaine"}<br><span style="font-size:13px">${raison}</span> ${lienArticle("Art. 8")}`;
+  }
+
+  function dessinerAnomalies() {
+    const A = courant.anomalies;
+    const SEV = { error: "Bloquante", warning: "Avertissement", info: "Signal (sans effet sur le score)" };
+    $("anomalies").innerHTML = A.length ? A.map((a) =>
+      `<div class="anomalie ${a.severity}"><b>${SEV[a.severity]}</b> · <code>${a.code}</code><br>${echapper(a.message)}` +
+      `${a.piece ? `<div class="preuves">${echapper(a.piece)}${a.page ? ` · page ${a.page}` : ""}${a.champ ? ` · champ ${a.champ}` : ""}</div>` : ""}` +
+      `${(a.evidence || []).filter((e) => e.extrait).map((e) => `<div class="preuves">« ${echapper(e.extrait)} » <span>(${echapper(e.piece)}, p. ${e.page})</span></div>`).join("")}` +
+      `${a.code === "CHAMP_NON_LOCALISE" ? `<div class="preuves">La valeur renvoyée par l'extraction n'apparaît nulle part sur la pièce : erreur de lecture ou hallucination du modèle, à confirmer par un agent.</div>` : ""}</div>`).join("")
+      : `<p style="color:var(--ok);margin:0">Aucune anomalie : toutes les règles sont respectées.</p>`;
+  }
+
+  function dessinerJournal() {
+    const x = courant, absentes = ORDRE.filter((t) => !x.pieces.some((p) => p.type === t));
+    const nbChamps = x.pieces.reduce((a, p) => a + Object.keys(p.champs).length, 0);
+    const trouves = x.pieces.reduce((a, p) => a + p.provenance.filter((e) => e.found).length, 0);
+    const prov = x.pieces.reduce((a, p) => a + p.provenance.length, 0);
+    const ko = x.controles.filter((c) => c.statut === "ko").length;
+    const L = [
+      ["Dépôt", `${x.pieces.length} pièce(s) reçue(s)${absentes.length ? `, manquante(s) : ${absentes.map((t) => PIECE[t]).join(", ")}` : ""}.`],
+      ["Lecture", `${x.pieces.reduce((a, p) => a + p.lignes.length, 0)} lignes lues, chacune avec sa page.`],
+      ["Extraction", `${nbChamps} champs extraits et validés par le schéma CandidatFields.`],
+      ["Provenance", `${trouves} valeur(s) sur ${prov} retrouvée(s) dans le texte source.`],
+      ["Règles", `${x.controles.length} contrôles, ${ko} en échec.`],
+      ["Décision", `${DECISION[x.decision]}, confiance ${fr(x.confiance, 2)} ; ${x.revue_humaine ? "placé dans la file de revue humaine" : "réponse automatique au candidat"}.`],
+    ];
+    $("journal").innerHTML = L.map(([t, m], i) => `<li data-j="${i + 1}"><b>${t}</b> — ${echapper(m)}</li>`).join("");
+  }
+
+  function montrerTout() {
+    etape(7);
+    document.querySelectorAll("#controles li, #journal li").forEach((li) => li.classList.remove("attente", "masque"));
+    $("jauge").style.width = $("jauge").dataset.w;
+    ["bloc-anomalies", "bloc-decision"].forEach((b) => $(b).style.opacity = 1);
+  }
+
+  function rejouer() {
+    minuteurs.forEach(clearTimeout); minuteurs = [];
+    const T = 350;
+    etape(1);
+    document.querySelectorAll("#journal li").forEach((li) => li.classList.add("masque"));
+    document.querySelectorAll("#controles li").forEach((li) => li.classList.add("attente"));
+    $("jauge").style.width = "0%";
+    ["bloc-anomalies", "bloc-decision"].forEach((b) => $(b).style.opacity = .3);
+    const montrerJ = (j) => { const li = document.querySelector(`#journal li[data-j="${j}"]`); if (li) li.classList.remove("masque"); };
+    montrerJ(1);
+    [2, 3, 4].forEach((n, k) => minuteurs.push(setTimeout(() => { etape(n); montrerJ(n); }, (k + 1) * T * 2)));
+    const t5 = 4 * T * 2;
+    minuteurs.push(setTimeout(() => { etape(5); montrerJ(5); }, t5));
+    document.querySelectorAll("#controles li").forEach((li, i) => minuteurs.push(setTimeout(() => li.classList.remove("attente"), t5 + (i + 1) * 160)));
+    const t6 = t5 + (courant.controles.length + 2) * 160;
+    minuteurs.push(setTimeout(() => {
+      etape(6); montrerJ(6);
+      $("jauge").style.width = $("jauge").dataset.w;
+      ["bloc-anomalies", "bloc-decision"].forEach((b) => $(b).style.opacity = 1);
+    }, t6));
+    minuteurs.push(setTimeout(() => etape(7), t6 + 700));
+  }
+
+  $("dossiers").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) { ouvrir(DATA.dossiers.find((x) => x.id === b.dataset.id), true); if (matchMedia("(max-width: 900px)").matches) $("detail").scrollIntoView({ behavior: "smooth" }); } });
+  $("filtres").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]"); if (!b) return;
+    filtre = b.dataset.f;
+    document.querySelectorAll("#filtres button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    listerFile();
+  });
+  $("onglets").addEventListener("click", (e) => { const b = e.target.closest("button[data-t]"); if (b) { onglet = b.dataset.t; dessinerPieces(); } });
+  $("champs").addEventListener("mouseover", (e) => {
+    const tr = e.target.closest("tr[data-l]");
+    document.querySelectorAll(".papier div.vise").forEach((d) => d.classList.remove("vise"));
+    if (tr && tr.dataset.l !== "-1") { const d = document.querySelector(`.papier div[data-i="${tr.dataset.l}"]`); if (d) d.classList.add("vise"); }
+  });
+  $("champs").addEventListener("mouseleave", () => document.querySelectorAll(".papier div.vise").forEach((d) => d.classList.remove("vise")));
+  $("rejouer").addEventListener("click", rejouer);
+})();
+</script>
+</body>
+</html>

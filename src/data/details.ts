@@ -222,6 +222,14 @@ export const details: Detail[] = [
   {
     slug: 'docucheck',
     projectId: 'docucheck',
+    poc: {
+      url: '/demos/docucheck/',
+      height: 1500,
+      lead: {
+        en: 'The intake queue of a fictional school during its 2027 admission campaign. Open a file to see each piece, each extracted field and the line it comes from, every rule applied with the article of the admission rules behind it, the confidence score and the decision. Verification and decision are computed by DocuCheck’s own code; the document text and the extraction are simulated. The demo is in French.',
+        fr: 'La file d’entrée d’une école fictive pendant sa campagne d’admission 2027. Ouvrez un dossier pour voir chaque pièce, chaque champ extrait et la ligne d’où il vient, chaque règle appliquée avec l’article du règlement qui la fonde, le score de confiance et la décision. La vérification et la décision sont calculées par le code de DocuCheck ; le texte des pièces et l’extraction sont simulés.',
+      },
+    },
     lead: {
       en: 'A higher-education institution receives registration files as PDFs: a form, an ID card, a transcript and a proof of address. DocuCheck reads every piece, identifies it, extracts its fields, checks that the file is complete and consistent, and writes a report that cites the file, page and field of each anomaly. This proof of concept runs without any language model and is measured end to end.',
       fr: 'Un établissement d’enseignement supérieur reçoit des dossiers d’inscription en PDF : formulaire, pièce d’identité, relevé de notes, justificatif de domicile. DocuCheck lit chaque pièce, l’identifie, en extrait les champs, vérifie que le dossier est complet et cohérent, et rédige un rapport qui cite le fichier, la page et le champ de chaque anomalie. Ce POC tourne sans aucun modèle de langage et il est mesuré de bout en bout.',
@@ -353,6 +361,14 @@ Question : Comptes avec plus de 3 factures impayées`,
   {
     slug: 'migroo',
     projectId: 'migroo',
+    poc: {
+      url: '/demos/migroo/',
+      height: 1500,
+      lead: {
+        en: 'Ask a question about the documents of a fictional school and watch hybrid retrieval happen in your browser: BM25 word by word, the question embedding as coloured cells, cosine similarity, a 2D map of the chunks, reciprocal rank fusion and the parent passages sent to the LLM with their citation. Chunking is done by Migroo’s own code; the demo embeddings are a small LSA instead of bge-m3. The demo is in French.',
+        fr: 'Posez une question sur les documents d’une école fictive et regardez la recherche hybride se faire dans votre navigateur : BM25 mot par mot, l’embedding de la question en cases colorées, la similarité cosinus, une carte 2D des extraits, la fusion RRF et les passages parents transmis au LLM avec leur citation. Le découpage est fait par le code de Migroo ; les embeddings de la démo sont une petite LSA à la place de bge-m3.',
+      },
+    },
     lead: {
       en: 'Migroo turns a pile of enterprise documents into an index that an LLM can quote from precisely. Every chunk carries where it came from, down to the line, so each answer can point back to its source.',
       fr: 'Migroo transforme un ensemble de documents d’entreprise en un index qu’un LLM peut citer avec précision. Chaque passage garde sa provenance jusqu’à la ligne, pour que chaque réponse renvoie à sa source.',
