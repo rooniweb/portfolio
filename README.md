@@ -7,19 +7,9 @@ le paragraphe exact (¶) de la page, et un clic sur la citation y fait défiler 
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    CT["src/data/content.ts<br/>contenu EN + FR, source unique"] --> BUILD["Build Astro<br/>pages statiques EN · FR"]
-    CT --> IDX["Index de recherche<br/>reconstruit à chaque build"]
-    BUILD --> SITE["Site statique<br/>projets · articles · démos"]
-    IDX --> RAG["Démo « Interrogez mon parcours »<br/>BM25 + TF-IDF trigrammes → RRF<br/>dans le navigateur"]
-    SITE --> RAG
-    RAG --> CIT["Passages cités ¶<br/>défilement + surlignage"]
-    RAG -.->|"si PUBLIC_RAG_API est défini"| GEN["Endpoint FastAPI<br/>génération de réponse"]
-    GH["Dépôt GitHub"] --> VER["Vercel<br/>déploiement continu"]
-    TF["Terraform<br/>projet Vercel · domaine · variables"] --> VER
-    VER --> SITE
-```
+![Architecture du portfolio](docs/schema-architecture.svg)
+
+<sub>Schéma modifiable : ouvrir <code>docs/schema-architecture.excalidraw</code> sur <a href="https://excalidraw.com">excalidraw.com</a>.</sub>
 
 ## Modifier le contenu
 Tout le texte est dans `src/data/content.ts` (une seule source de vérité, EN + FR).
