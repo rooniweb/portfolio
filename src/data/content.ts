@@ -712,14 +712,15 @@ const mistralLab: Case = {
   id: 'mistral-lab',
   title: { en: 'Mistral Enterprise Lab', fr: 'Mistral Enterprise Lab' },
   summary: {
-    en: 'Three interactive demos on account migration, invoice checks and customer email routing.',
-    fr: 'Trois démonstrations interactives sur la migration de soldes, le contrôle des factures et le tri des e-mails clients.',
+    en: 'I built Roonai’s interactive lab to explore three billing decisions with Mistral 5.',
+    fr: 'Avec Roonai, j’explore trois décisions de facturation, du contrôle des soldes au tri des e-mails avec Mistral 5.',
   },
   status: 'demo',
-  tags: ['Python', 'Ministral 3 3B', 'Mistral 5', 'llama.cpp', 'Next.js', 'Google Colab'],
+  tags: ['Python', 'Mistral 5 Nano', 'Mistral 5 Flash', 'Next.js', 'Google Colab'],
   links: [
-    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://mistral-enterprise-lab-v3.vercel.app/#catalogue' },
-    { label: { en: 'Compare Nano and Flash ↗', fr: 'Comparer Nano et Flash ↗' }, url: 'https://mistral-enterprise-lab-v3.vercel.app/#modeles' },
+    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#catalogue' },
+    { label: { en: 'Compare Nano and Flash ↗', fr: 'Comparer Nano et Flash ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#modeles' },
+    { label: { en: 'Why Mistral? ↗', fr: 'Pourquoi Mistral ? ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#histoire' },
     { label: { en: 'Open the notebook ↗', fr: 'Ouvrir le notebook ↗' }, url: 'https://colab.research.google.com/github/rooniweb/mistral-invoice-colab/blob/main/Invoice_Resolution_AI.ipynb' },
   ],
   problem: {
@@ -729,17 +730,17 @@ const mistralLab: Case = {
   built: [
     {
       text: {
-        en: 'I built nine scenarios using synthetic data. Python checks accounts and contract terms. Visitors can inspect the recorded answers from Ministral 3 3B and decide which action to take.',
-        fr: 'J’ai construit neuf scénarios sur des données fictives. Python vérifie les comptes et les clauses du contrat. Le visiteur examine les réponses enregistrées de Ministral 3 3B et choisit la suite à donner.',
+        en: 'I built nine scenarios using synthetic data. Python checks accounts and contract terms. Visitors inspect the evidence and decide whether to proceed, request a correction or escalate.',
+        fr: 'J’ai construit neuf scénarios sur des données fictives. Python vérifie les comptes et les clauses du contrat. Le visiteur examine les preuves et peut valider une étape, demander une correction ou signaler une anomalie.',
       },
       keywords: 'mistral ai roonai migration billing b2b facturation réconciliation rapprochement audit responsabilité humaine',
     },
     {
       text: {
-        en: 'The comparison page lets visitors try the same prompt with Mistral 5 Nano and Flash using their own Puter allowance. Recorded examples are available without signing in.',
-        fr: 'Le comparateur permet de tester la même consigne avec Mistral 5 Nano et Flash via le quota de son compte Puter. Les exemples enregistrés sont accessibles sans connexion.',
+        en: 'I built a side-by-side comparison of Mistral 5 Nano and Flash. Visitors can estimate costs, review published scores and import both outputs to check the decision codes against the same business rule.',
+        fr: 'Mon comparateur Nano et Flash permet d’estimer les coûts, de consulter les scores publiés par Mistral et d’importer deux réponses pour vérifier les codes de décision sur une même consigne.',
       },
-      keywords: 'mistral 5 nano flash comparaison modèles api puter',
+      keywords: 'mistral 5 nano flash comparaison modèles api roonai',
     },
     {
       text: {
