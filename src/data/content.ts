@@ -716,9 +716,10 @@ const mistralLab: Case = {
     fr: 'Trois démonstrations interactives sur la migration de soldes, le contrôle des factures et le tri des e-mails clients.',
   },
   status: 'demo',
-  tags: ['Python', 'Ministral 3 3B', 'llama.cpp', 'Next.js', 'Google Colab'],
+  tags: ['Python', 'Ministral 3 3B', 'Mistral 5', 'llama.cpp', 'Next.js', 'Google Colab'],
   links: [
-    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://mistral-enterprise-lab.vercel.app/#catalogue' },
+    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://mistral-enterprise-lab-v3.vercel.app/#catalogue' },
+    { label: { en: 'Compare Nano and Flash ↗', fr: 'Comparer Nano et Flash ↗' }, url: 'https://mistral-enterprise-lab-v3.vercel.app/#modeles' },
     { label: { en: 'Open the notebook ↗', fr: 'Ouvrir le notebook ↗' }, url: 'https://colab.research.google.com/github/rooniweb/mistral-invoice-colab/blob/main/Invoice_Resolution_AI.ipynb' },
   ],
   problem: {
@@ -732,6 +733,13 @@ const mistralLab: Case = {
         fr: 'J’ai construit neuf scénarios sur des données fictives. Python vérifie les comptes et les clauses du contrat. Le visiteur examine les réponses enregistrées de Ministral 3 3B et choisit la suite à donner.',
       },
       keywords: 'mistral ai roonai migration billing b2b facturation réconciliation rapprochement audit responsabilité humaine',
+    },
+    {
+      text: {
+        en: 'The comparison page lets visitors try the same prompt with Mistral 5 Nano and Flash using their own Puter allowance. Recorded examples are available without signing in.',
+        fr: 'Le comparateur permet de tester la même consigne avec Mistral 5 Nano et Flash via le quota de son compte Puter. Les exemples enregistrés sont accessibles sans connexion.',
+      },
+      keywords: 'mistral 5 nano flash comparaison modèles api puter',
     },
     {
       text: {
