@@ -76,8 +76,8 @@ export const ui = {
   demoButton: { en: 'Retrieve', fr: 'Rechercher' },
   demoTry: { en: 'Try', fr: 'Essayez' },
   demoSuggestions: {
-    en: ['How do you limit hallucinations?', 'Experience with Qdrant', 'Agents and tool use', 'Data quality at scale'],
-    fr: ['Comment limitez-vous les hallucinations ?', 'Expérience avec Qdrant', 'Agents et usage d’outils', 'Qualité des données à grande échelle'],
+    en: ['Mistral AI for billing', 'How do you limit hallucinations?', 'Experience with Qdrant', 'Agents and tool use', 'Data quality at scale'],
+    fr: ['Mistral AI et facturation', 'Comment limitez-vous les hallucinations ?', 'Expérience avec Qdrant', 'Agents et usage d’outils', 'Qualité des données à grande échelle'],
   },
   demoEmpty: {
     en: 'Nothing on this page matches that question. Try a technology, a project name or a topic such as chunking or ETL.',
@@ -708,7 +708,50 @@ const sogolon: Case = {
   ],
 };
 
+const mistralLab: Case = {
+  id: 'mistral-lab',
+  title: { en: 'Mistral Enterprise Lab', fr: 'Mistral Enterprise Lab' },
+  summary: {
+    en: 'Three interactive demos on account migration, invoice checks and customer email routing.',
+    fr: 'Trois démonstrations interactives sur la migration de soldes, le contrôle des factures et le tri des e-mails clients.',
+  },
+  status: 'demo',
+  tags: ['Python', 'Ministral 3 3B', 'llama.cpp', 'Next.js', 'Google Colab'],
+  links: [
+    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://mistral-enterprise-lab.vercel.app/#catalogue' },
+    { label: { en: 'Open the notebook ↗', fr: 'Ouvrir le notebook ↗' }, url: 'https://colab.research.google.com/github/rooniweb/mistral-invoice-colab/blob/main/Invoice_Resolution_AI.ipynb' },
+  ],
+  problem: {
+    en: 'The old and new systems both report €15,000. Two customers have swapped balances. How can a billing team catch the error before going live?',
+    fr: 'Les deux systèmes affichent le même total de 15 000 €. Pourtant, les soldes de deux clients ont été inversés. Comment repérer cette erreur avant la bascule ?',
+  },
+  built: [
+    {
+      text: {
+        en: 'I built nine scenarios using synthetic data. Python checks accounts and contract terms. Visitors can inspect the recorded answers from Ministral 3 3B and decide which action to take.',
+        fr: 'J’ai construit neuf scénarios sur des données fictives. Python vérifie les comptes et les clauses du contrat. Le visiteur examine les réponses enregistrées de Ministral 3 3B et choisit la suite à donner.',
+      },
+      keywords: 'mistral ai roonai migration billing b2b facturation réconciliation rapprochement audit responsabilité humaine',
+    },
+    {
+      text: {
+        en: 'For email routing, visitors can compare two prompts on the same message. The Colab notebook includes a TF-IDF baseline and a QLoRA experiment to run on a GPU.',
+        fr: 'Pour orienter les e-mails clients, le visiteur compare deux consignes sur un même message. Le notebook Colab fournit une référence TF-IDF et une expérience de fine-tuning QLoRA à exécuter sur GPU.',
+      },
+      keywords: 'NLP classification fine-tuning prompt engineering routage hugging face',
+    },
+  ],
+  result: [{
+    text: {
+      en: 'The account check reveals two offsetting €10,000 errors. In the invoice demo, changing the month shows why applying the discount in September would be a €2,400 mistake.',
+      fr: 'Le contrôle par compte révèle deux écarts de 10 000 € qui se compensent. Sur la facture, changer de mois montre pourquoi appliquer la remise en septembre serait une erreur de 2 400 €.',
+    },
+    keywords: 'audit pricing contrôle facture erreurs remise',
+  }],
+};
+
 export const caseTabs: { id: string; label: L; cases: Case[]; article?: boolean }[] = [
+  { id: 'mistral', label: { en: 'Mistral AI', fr: 'Mistral AI' }, cases: [mistralLab] },
   { id: 'airlines', label: { en: 'Airlines', fr: 'Compagnies aériennes' }, cases: [escale] },
   { id: 'search', label: { en: 'Document search', fr: 'Recherche documentaire' }, cases: [migroo, privasearch], article: true },
   { id: 'agents', label: { en: 'Agents & automation', fr: 'Agents & automatisation' }, cases: [agent, email] },
