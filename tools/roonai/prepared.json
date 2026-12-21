@@ -1,0 +1,34 @@
+{
+  "query": "Abonnement mensuel par site en euros et remise sur les abonnements",
+  "size": 5,
+  "hits": [
+    {
+      "ref": "C01-p1-art2",
+      "score": 0.5893,
+      "text": "Abonnement mensuel HT de 500 euros par site pour 40 sites."
+    },
+    {
+      "ref": "AV01-p1-art1",
+      "score": 0.3333,
+      "text": "Remise de 12 % à compter du 1er octobre 2026 sur la totalité des abonnements."
+    }
+  ],
+  "prompts": {
+    "swap": "Tu assistes une équipe de facturation. Migration de soldes. Source A = 12500 €, B = 2500 €. Cible A = 2500 €, B = 12500 €. En cas de doublon indique DOUBLON et arrête le calcul. Sinon, calcule les écarts par identifiant (cible moins source). Indique BLOQUER en cas d’écart ou REVUE si les soldes correspondent. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "fixed": "Tu assistes une équipe de facturation. Migration de soldes. Source A = 12500 €, B = 2500 €. Cible A = 12500 €, B = 2500 €. En cas de doublon indique DOUBLON et arrête le calcul. Sinon, calcule les écarts par identifiant (cible moins source). Indique BLOQUER en cas d’écart ou REVUE si les soldes correspondent. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "duplicate": "Tu assistes une équipe de facturation. Migration de soldes. Source A = 12500 €, B = 2500 €. Cible A = 12500 €, A = 12500 €. En cas de doublon indique DOUBLON et arrête le calcul. Sinon, calcule les écarts par identifiant (cible moins source). Indique BLOQUER en cas d’écart ou REVUE si les soldes correspondent. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "october": "Tu assistes une équipe de facturation. [C01-p1-art2] Abonnement mensuel HT de 500 euros par site pour 40 sites. [AV01-p1-art1] Remise de 12 % à compter du 1er octobre 2026 sur la totalité des abonnements. Période commençant le 2026-10-01. Facture de 20000 € HT. Calcule le dû et l’écart (facturé moins dû). Cite la clause applicable. Choisis SURFACTURATION, CONFORME ou SOUS_FACTURATION. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "september": "Tu assistes une équipe de facturation. [C01-p1-art2] Abonnement mensuel HT de 500 euros par site pour 40 sites. [AV01-p1-art1] Remise de 12 % à compter du 1er octobre 2026 sur la totalité des abonnements. Période commençant le 2026-09-01. Facture de 20000 € HT. Calcule le dû et l’écart (facturé moins dû). Cite la clause applicable. Choisis SURFACTURATION, CONFORME ou SOUS_FACTURATION. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "under": "Tu assistes une équipe de facturation. [C01-p1-art2] Abonnement mensuel HT de 500 euros par site pour 40 sites. [AV01-p1-art1] Remise de 12 % à compter du 1er octobre 2026 sur la totalité des abonnements. Période commençant le 2026-10-01. Facture de 16600 € HT. Calcule le dû et l’écart (facturé moins dû). Cite la clause applicable. Choisis SURFACTURATION, CONFORME ou SOUS_FACTURATION. Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "double": "Tu assistes une équipe de facturation. Classe ce message de facturation. Utilise DUPLICATE_BILLING pour une prestation facturée deux fois, PO_MISSING pour une référence de commande absente et REVIEW si le motif est incertain. Message du client — « Les factures F101 et F102 couvrent la même prestation de juin. Pouvez-vous annuler le doublon ? » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "double-court": "Tu assistes une équipe de facturation. Classe ce message de facturation. Choisis DUPLICATE_BILLING, PO_MISSING ou REVIEW. Message du client — « Les factures F101 et F102 couvrent la même prestation de juin. Pouvez-vous annuler le doublon ? » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "missing": "Tu assistes une équipe de facturation. Classe ce message de facturation. Utilise DUPLICATE_BILLING pour une prestation facturée deux fois, PO_MISSING pour une référence de commande absente et REVIEW si le motif est incertain. Message du client — « Le numéro du bon de commande manque sur votre facture. Merci de le renseigner avant le prochain dépôt. » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "missing-court": "Tu assistes une équipe de facturation. Classe ce message de facturation. Choisis DUPLICATE_BILLING, PO_MISSING ou REVIEW. Message du client — « Le numéro du bon de commande manque sur votre facture. Merci de le renseigner avant le prochain dépôt. » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "review": "Tu assistes une équipe de facturation. Classe ce message de facturation. Utilise DUPLICATE_BILLING pour une prestation facturée deux fois, PO_MISSING pour une référence de commande absente et REVIEW si le motif est incertain. Message du client — « Bonjour, merci de me rappeler au sujet de mon dossier. » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots.",
+    "review-court": "Tu assistes une équipe de facturation. Classe ce message de facturation. Choisis DUPLICATE_BILLING, PO_MISSING ou REVIEW. Message du client — « Bonjour, merci de me rappeler au sujet de mon dossier. » Réponds en français. Première ligne, uniquement le code. Deuxième ligne, donne le motif, les chiffres utiles et une vérification humaine. Ne prétends pas avoir effectué une opération. Maximum 55 mots."
+  },
+  "versions": {
+    "langchain-core": "1.9.5",
+    "llama-index-core": "0.14.26"
+  }
+}

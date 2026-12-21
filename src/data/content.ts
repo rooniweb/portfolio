@@ -712,48 +712,48 @@ const mistralLab: Case = {
   id: 'mistral-lab',
   title: { en: 'Mistral Enterprise Lab', fr: 'Mistral Enterprise Lab' },
   summary: {
-    en: 'I built Roonai’s interactive lab to explore three billing decisions with Mistral 5.',
-    fr: 'Avec Roonai, j’explore trois décisions de facturation, du contrôle des soldes au tri des e-mails avec Mistral 5.',
+    en: 'A migration balances to the cent. Two customers still have the wrong balance. I built a lab to show how a billing team can catch the mistake, check the evidence and decide whether to go live.',
+    fr: 'Une migration tombe juste au centime près. Pourtant, deux clients héritent du mauvais solde. J’ai conçu ce Lab pour montrer comment une équipe de facturation peut détecter l’erreur et décider si elle autorise la bascule.',
   },
   status: 'demo',
-  tags: ['Python', 'Mistral 5 Nano', 'Mistral 5 Flash', 'Next.js', 'Google Colab'],
+  tags: ['Python', 'LangChain', 'LlamaIndex', 'RAG', 'Mistral 5 Nano', 'Vercel AI Gateway'],
   links: [
-    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#catalogue' },
-    { label: { en: 'Compare Nano and Flash ↗', fr: 'Comparer Nano et Flash ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#modeles' },
-    { label: { en: 'Why Mistral? ↗', fr: 'Pourquoi Mistral ? ↗' }, url: 'https://roonai-mistral-lab-1.vercel.app/#histoire' },
-    { label: { en: 'Open the notebook ↗', fr: 'Ouvrir le notebook ↗' }, url: 'https://colab.research.google.com/github/rooniweb/mistral-invoice-colab/blob/main/Invoice_Resolution_AI.ipynb' },
+    { label: { en: 'Explore the lab in French ↗', fr: 'Explorer le Lab ↗' }, url: 'https://arona-diatta-ia.vercel.app/roonai-mistral-lab/' },
+    { label: { en: 'Review a disputed invoice ↗', fr: 'Auditer une facture ↗' }, url: 'https://arona-diatta-ia.vercel.app/roonai-mistral-lab/#revenus' },
+    { label: { en: 'Technical architecture ↗', fr: 'Architecture technique ↗' }, url: 'https://arona-diatta-ia.vercel.app/roonai-mistral-lab/#architecture' },
+    { label: { en: 'Open the notebook ↗', fr: 'Notebook Colab ↗' }, url: 'https://colab.research.google.com/github/rooniweb/mistral-invoice-colab/blob/main/Invoice_Resolution_AI.ipynb' },
   ],
   problem: {
-    en: 'The old and new systems both report €15,000. Two customers have swapped balances. How can a billing team catch the error before going live?',
-    fr: 'Les deux systèmes affichent le même total de 15 000 €. Pourtant, les soldes de deux clients ont été inversés. Comment repérer cette erreur avant la bascule ?',
+    en: 'In telecom billing, a correct total can hide errors at account level. A plausible explanation can also apply a discount a month early. How can a reviewer check both the figures and the proposed action?',
+    fr: 'Mon expérience en facturation télécom m’a appris à vérifier chaque compte derrière un total. Avec un modèle de langage, une seconde question se pose. Comment savoir si la décision proposée s’appuie sur le bon montant et la bonne clause ?',
   },
   built: [
     {
       text: {
-        en: 'I built nine scenarios using synthetic data. Python checks accounts and contract terms. Visitors inspect the evidence and decide whether to proceed, request a correction or escalate.',
-        fr: 'J’ai construit neuf scénarios sur des données fictives. Python vérifie les comptes et les clauses du contrat. Le visiteur examine les preuves et peut valider une étape, demander une correction ou signaler une anomalie.',
+        en: 'I recreated nine situations using fictional data. Python checks account IDs before reconciling balances and recalculates invoices against the effective date of a contract amendment.',
+        fr: 'J’ai recréé neuf situations sur données fictives. Python contrôle les identifiants avant de rapprocher les soldes et recalcule chaque facture selon la date d’effet de l’avenant.',
       },
       keywords: 'mistral ai roonai migration billing b2b facturation réconciliation rapprochement audit responsabilité humaine',
     },
     {
       text: {
-        en: 'I built a side-by-side comparison of Mistral 5 Nano and Flash. Visitors can estimate costs, review published scores and import both outputs to check the decision codes against the same business rule.',
-        fr: 'Mon comparateur Nano et Flash permet d’estimer les coûts, de consulter les scores publiés par Mistral et d’importer deux réponses pour vérifier les codes de décision sur une même consigne.',
+        en: 'I used LlamaIndex to retrieve the tariff and discount clauses from five extracts. LangChain prepares the prompts for Mistral 5 Nano through Vercel AI Gateway. Reviewers can inspect the evidence even without inference credits.',
+        fr: 'Avec LlamaIndex, je retrouve le tarif et la remise parmi cinq extraits. LangChain prépare les consignes destinées à Mistral 5 Nano via Vercel AI Gateway. Les preuves restent consultables même sans crédit de génération.',
       },
-      keywords: 'mistral 5 nano flash comparaison modèles api roonai',
+      keywords: 'mistral 5 nano langchain llamaindex rag vector search api roonai',
     },
     {
       text: {
-        en: 'For email routing, visitors can compare two prompts on the same message. The Colab notebook includes a TF-IDF baseline and a QLoRA experiment to run on a GPU.',
-        fr: 'Pour orienter les e-mails clients, le visiteur compare deux consignes sur un même message. Le notebook Colab fournit une référence TF-IDF et une expérience de fine-tuning QLoRA à exécuter sur GPU.',
+        en: 'For email routing, I set aside ambiguous requests for human review. The Colab notebook measures a TF-IDF baseline and prepares a QLoRA experiment that still needs a GPU run.',
+        fr: 'Pour le tri des réclamations, les demandes ambiguës restent en revue humaine. J’ai établi une référence TF-IDF dans Colab pour mesurer ensuite l’apport du fine-tuning QLoRA sur GPU.',
       },
       keywords: 'NLP classification fine-tuning prompt engineering routage hugging face',
     },
   ],
   result: [{
     text: {
-      en: 'The account check reveals two offsetting €10,000 errors. In the invoice demo, changing the month shows why applying the discount in September would be a €2,400 mistake.',
-      fr: 'Le contrôle par compte révèle deux écarts de 10 000 € qui se compensent. Sur la facture, changer de mois montre pourquoi appliquer la remise en septembre serait une erreur de 2 400 €.',
+      en: 'The checks expose two offsetting €10,000 errors and a €2,400 overcharge in October. The same invoice is correct in September. TF-IDF routes 14 of 18 test messages correctly. All results are from synthetic cases.',
+      fr: 'Les contrôles révèlent deux écarts opposés de 10 000 € et une surfacturation de 2 400 € en octobre. La même facture est correcte en septembre. Sur les e-mails fictifs, TF-IDF classe correctement 14 messages de test sur 18.',
     },
     keywords: 'audit pricing contrôle facture erreurs remise',
   }],
